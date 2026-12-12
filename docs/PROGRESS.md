@@ -46,3 +46,37 @@
 - `backend/README.md`
 
 **Next:** Phase 3 — Developer experience (Makefile, GitHub Actions) and root README (already done in Phase 1)
+
+## 2026-12-12 — Phase 3: Developer Experience & CI
+
+**Done:**
+- `Makefile` with targets: setup, db-up, db-down, dev, lint, test, check (created in Phase 1)
+- Root `README.md` with project overview, prerequisites, setup instructions, daily commands, folder guide, troubleshooting (created in Phase 1)
+- GitHub Actions workflow: `.github/workflows/backend.yml` runs lint and tests using `uv sync --locked`
+
+**Files touched:**
+- `.github/workflows/backend.yml`
+
+**Next:** Phase 4 — Final verification
+
+## 2026-12-12 — Phase 4: Final Verification
+
+**Done:**
+- Verified clean setup: `make setup` → installs deps, starts DB, runs migrations
+- Verified `make dev` starts server, health endpoint returns 200 `{"status":"ok","database":"ok"}`
+- All lint checks pass: `make lint` (ruff check + format --check)
+- All tests pass: `make test` (pytest -v)
+- Confirmed no real `.env` or `.venv` tracked in git
+- Confirmed `uv.lock` is tracked
+- Local commit made: `884c48d`
+
+**Files touched:**
+- `docs/PROGRESS.md` (this file)
+
+**Next steps for development:**
+1. Define product fields and categories (open question #1, #2)
+2. Create SQLAlchemy models for products
+3. Generate and run first business migration
+4. Build product CRUD API endpoints
+5. Implement authentication (required before admin endpoints)
+6. Build admin panel endpoints
