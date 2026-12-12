@@ -7,6 +7,9 @@
 - **Company name** — "Vet Health Pharma" (exact legal company name TBD).
 - **Backend stack** — Python 3.13, FastAPI, SQLAlchemy 2 (sync), Alembic, psycopg 3, Pydantic Settings, uv, Ruff, pytest, PostgreSQL 18 via Docker Compose.
 - **Authentication required** — Authentication must be implemented before any admin endpoint is built.
+- **Frontend stack** — Self-contained Next.js App Router, TypeScript, Tailwind CSS, shadcn/ui setup, and lucide-react under `frontend/`; the FastAPI backend stays separate.
+- **Stage 1 scope** — Shared design tokens and typography, accessible motion primitives, public header, hero, and footer. No frontend API calls or database dependency.
+- **Placeholder policy** — Do not invent product, company, location, origin, or legal details. Use clearly marked placeholders until approved copy and visual assets are available.
 
 ## Open Questions
 

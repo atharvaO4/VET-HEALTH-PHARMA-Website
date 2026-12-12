@@ -73,10 +73,23 @@
 **Files touched:**
 - `docs/PROGRESS.md` (this file)
 
-**Next steps for development:**
-1. Define product fields and categories (open question #1, #2)
-2. Create SQLAlchemy models for products
-3. Generate and run first business migration
-4. Build product CRUD API endpoints
-5. Implement authentication (required before admin endpoints)
-6. Build admin panel endpoints
+**Next steps for development (pending approval):**
+- Pause here until explicit approval for the next frontend stage.
+- Product routes/catalogue, authentication, admin CRUD, and additional API work remain unimplemented in this phase.
+
+## 2026-12-12 — Phase 5: Public Frontend Stage 1
+
+**Done:**
+- Added a separate Next.js 16 App Router app in `frontend/`; kept the FastAPI backend separate and unchanged.
+- Added semantic theme tokens, Inter/Anton typography, responsive navigation, hero, footer, motion primitives, and baseline security headers.
+- Added placeholders for the missing logo, hero imagery, location, origin, and contact details; no company facts or product claims were invented.
+- Added folders for future product, about, contact, and admin stages without implementing those stages.
+- Updated root/frontend READMEs and architecture, requirements, and decisions documentation.
+- Browser-checked desktop (1440px), tablet (768px), and mobile (390px and 320px); no horizontal overflow. Verified the mobile menu opens and closes with Escape.
+- `npm run lint`, `npx tsc --noEmit`, and `npm run build` pass.
+
+**Files touched:**
+- `frontend/`
+- `README.md`, `docs/ARCHITECTURE.md`, `docs/REQUIREMENTS.md`, `docs/DECISIONS.md`, `docs/PROGRESS.md`
+
+**Next:** Wait for explicit user approval before starting Stage 2.
