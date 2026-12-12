@@ -1,0 +1,15 @@
+# Decisions Log
+
+| Date | Decision | Reason |
+|------|----------|--------|
+| 2026-12-12 | Python 3.13, FastAPI, SQLAlchemy 2 (sync), Alembic, psycopg 3, Pydantic Settings, uv, Ruff, pytest | Specified in requirements; modern, stable stack |
+| 2026-12-12 | PostgreSQL 18 via Docker Compose, volume at `/var/lib/postgresql` | Specified; avoids `/data` subdirectory issues |
+| 2026-12-12 | Bind PostgreSQL to `127.0.0.1` only | Security: no external exposure by default |
+| 2026-12-12 | CORS origins from comma-separated `CORS_ORIGINS` env var, no wildcard | Security: explicit allowed origins only |
+| 2026-12-12 | Default `CORS_ORIGINS=http://localhost:3000` in `.env.example` | Common frontend dev port |
+| 2026-12-12 | Config via Pydantic Settings from environment variables | Type-safe, validated, documented |
+| 2026-12-12 | Alembic reads `DATABASE_URL` from app config | Single source of truth |
+| 2026-12-12 | Health endpoint returns 503 if DB unreachable, no error details | Security: no credential leakage |
+| 2026-12-12 | No authentication implementation yet | Required before admin endpoints per spec |
+| 2026-12-12 | Synchronous SQLAlchemy (not async) | Simpler for team, adequate for expected load |
+| 2026-12-12 | Separate `schemas/` from `models/` | Clean separation: API contracts ≠ DB structure |

@@ -1,0 +1,48 @@
+# Progress Log
+
+## 2026-12-12 — Phase 1: Repository and Docs
+
+**Done:**
+- Created root `.gitignore`, `.editorconfig`, `.env.example`
+- Created `docker-compose.yml` with PostgreSQL 18, named volume at `/var/lib/postgresql`, healthcheck, 127.0.0.1 binding
+- Created `Makefile` with targets: setup, db-up, db-down, dev, lint, test, check
+- Created `AGENTS.md` with agent instructions
+- Created `docs/REQUIREMENTS.md` with confirmed requirements and open questions
+- Created `docs/ARCHITECTURE.md` with request flow diagram and code organization table
+- Created `docs/DECISIONS.md` with initial decisions
+- Created directory structure for `backend/` and `docs/`
+
+**Files touched:**
+- `.gitignore`, `.editorconfig`, `.env.example`, `docker-compose.yml`, `Makefile`, `AGENTS.md`
+- `docs/REQUIREMENTS.md`, `docs/ARCHITECTURE.md`, `docs/DECISIONS.md`, `docs/PROGRESS.md`
+
+**Next:** Phase 2 — Backend and database setup (uv, FastAPI, SQLAlchemy, Alembic, health endpoint, tests)
+
+## 2026-12-12 — Phase 2: Backend and Database
+
+**Done:**
+- Created `backend/` with full FastAPI application structure
+- `pyproject.toml` with dependencies (FastAPI, SQLAlchemy 2, psycopg 3, Alembic, Pydantic Settings, uv, Ruff, pytest)
+- `uv.lock` committed
+- `.python-version` set to 3.13
+- `alembic.ini` and `alembic/env.py` reading DATABASE_URL from app config
+- Config via Pydantic Settings: `DATABASE_URL`, `CORS_ORIGINS` (comma-separated), `ENVIRONMENT`
+- SQLAlchemy sync engine with connection pooling, `get_db` dependency
+- Health endpoint: `GET /api/v1/health` → 200 `{"status":"ok","database":"ok"}` or 503
+- Tests covering both 200 and 503 cases (mocked DB, no running DB needed)
+- Docker Compose: PostgreSQL 18, named volume at `/var/lib/postgresql`, healthcheck, 127.0.0.1:5432
+- All lint checks pass: `ruff check`, `ruff format --check`
+- All tests pass: `pytest -v`
+- Verified: `alembic upgrade head`, server starts, health endpoint returns 200 with DB connected
+
+**Files touched:**
+- `backend/pyproject.toml`, `backend/uv.lock`, `backend/.python-version`, `backend/.env.example`
+- `backend/alembic.ini`, `backend/alembic/env.py`, `backend/alembic/versions/.gitkeep`
+- `backend/app/main.py`, `backend/app/core/config.py`, `backend/app/core/logging.py`, `backend/app/core/errors.py`
+- `backend/app/db/base.py`, `backend/app/db/session.py`
+- `backend/app/api/deps.py`, `backend/app/api/v1/router.py`, `backend/app/api/v1/routes/health.py`
+- `backend/app/models/__init__.py`, `backend/app/schemas/__init__.py`, `backend/app/services/__init__.py`
+- `backend/tests/conftest.py`, `backend/tests/test_health.py`
+- `backend/README.md`
+
+**Next:** Phase 3 — Developer experience (Makefile, GitHub Actions) and root README (already done in Phase 1)
