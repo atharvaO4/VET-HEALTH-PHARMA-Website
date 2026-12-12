@@ -20,7 +20,7 @@ htmlcov/
 .ruff_cache/
 
 # UV
-uv.lock
+# uv.lock  # committed per spec
 
 # Docker
 .docker/
