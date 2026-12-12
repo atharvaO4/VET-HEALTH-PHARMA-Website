@@ -16,3 +16,4 @@
 | 2026-12-12 | Keep the Next.js frontend in `frontend/`, separate from FastAPI | Independent frontend/runtime; no Stage 1 API or database coupling |
 | 2026-12-12 | Use centrally stored, explicitly marked image/location/origin/email placeholders until approved assets and details are supplied | Prevent invented company facts and unsupported product claims |
 | 2026-12-12 | Store Stage 1 typography, color, radius, and easing values as semantic CSS tokens | Keep the public site visually consistent and easy to adjust |
+| 2026-12-12 | Use native `details` disclosures for homepage product cards until the Stage 3 product-detail route exists | Keep the requested “View details” interaction functional without linking to a route that is not built yet |

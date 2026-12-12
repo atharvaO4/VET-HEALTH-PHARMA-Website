@@ -92,4 +92,23 @@
 - `frontend/`
 - `README.md`, `docs/ARCHITECTURE.md`, `docs/REQUIREMENTS.md`, `docs/DECISIONS.md`, `docs/PROGRESS.md`
 
-**Next:** Wait for explicit user approval before starting Stage 2.
+**Next:** Stage 2 — homepage Products and About sections.
+
+## 2026-12-12 — Public Frontend Stage 2
+
+**Done:**
+- Added the responsive Products section with three placeholder product cards, 4:5 illustrative visuals, and accessible native detail disclosures.
+- Added the editorial About section using approved-copy placeholders only.
+- Kept all site copy in typed content data and routed header, hero, product, About, and footer reads through `src/lib/home-content.ts` for later API replacement.
+- Added the forest overlay token, fixed-header section anchor offsets, and responsive hover, keyboard-focus, touch, and reduced-motion states.
+- No database, API route, product claims, or product-specific details were added.
+
+**Files touched:**
+- `frontend/src/app/(site)/page.tsx`, `frontend/src/app/globals.css`
+- `frontend/src/content/site.ts`, `frontend/src/lib/home-content.ts`
+- `frontend/src/components/site/sections/products-section.tsx`, `products-section.module.css`
+- `frontend/src/components/site/sections/about-section.tsx`, `about-section.module.css`
+- `frontend/public/assets/product-visual-*.png`
+- `frontend/README.md`, `docs/REQUIREMENTS.md`, `docs/DECISIONS.md`, `docs/PROGRESS.md`
+
+**Next:** Wait for approval before Stage 3.

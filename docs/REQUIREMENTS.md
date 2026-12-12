@@ -9,6 +9,7 @@
 - **Authentication required** — Authentication must be implemented before any admin endpoint is built.
 - **Frontend stack** — Self-contained Next.js App Router, TypeScript, Tailwind CSS, shadcn/ui setup, and lucide-react under `frontend/`; the FastAPI backend stays separate.
 - **Stage 1 scope** — Shared design tokens and typography, accessible motion primitives, public header, hero, and footer. No frontend API calls or database dependency.
+- **Stage 2 scope** — Homepage Products and About sections with typed placeholder content and illustrative product visuals. No frontend API calls or database dependency.
 - **Placeholder policy** — Do not invent product, company, location, origin, or legal details. Use clearly marked placeholders until approved copy and visual assets are available.
 
 ## Open Questions

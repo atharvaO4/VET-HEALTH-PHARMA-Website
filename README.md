@@ -28,7 +28,7 @@ The API will be available at `http://127.0.0.1:8000`.
 - Health check: `GET http://127.0.0.1:8000/api/v1/health`
 - API docs: `http://127.0.0.1:8000/docs`
 
-## Frontend (Stage 1)
+## Frontend (Stages 1–2)
 
 ```bash
 cd frontend
@@ -36,7 +36,7 @@ npm install
 npm run dev
 ```
 
-The frontend currently contains the public header, hero, and footer only. Its content and visual assets remain placeholders where company-approved details are not available; it does not yet call the API. See [`frontend/README.md`](frontend/README.md) for the frontend structure, edit locations, and checks.
+The frontend contains the public header, hero, Products and About sections, and footer. Its content and visual assets remain placeholders where company-approved details are not available; it does not yet call the API. See [`frontend/README.md`](frontend/README.md) for the frontend structure, edit locations, and checks.
 
 ## Daily Commands
 

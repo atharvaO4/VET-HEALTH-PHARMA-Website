@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Menu, X } from "lucide-react";
-import { brandContent } from "@/content/site";
+import { getNavigationItems } from "@/lib/home-content";
 import styles from "./site-header.module.css";
 
 export function SiteHeader() {
@@ -22,7 +22,7 @@ export function SiteHeader() {
       </Link>
       <nav className={styles.desktopNav} aria-label="Main navigation">
         <div className={styles.navPill}>
-          {brandContent.nav.map((item) => (
+          {getNavigationItems().map((item) => (
             <Link key={item.href} className={styles.navLink} href={item.href}>{item.label}</Link>
           ))}
         </div>
@@ -42,7 +42,7 @@ export function SiteHeader() {
       </button>
       {menuOpen && (
         <nav className={styles.mobileNav} id="mobile-navigation" aria-label="Mobile navigation">
-          {brandContent.nav.map((item) => (
+          {getNavigationItems().map((item) => (
             <Link key={item.href} href={item.href} onClick={() => setMenuOpen(false)}>{item.label}</Link>
           ))}
           <Link href="#contact" onClick={() => setMenuOpen(false)}>Enquire <ArrowUpRight aria-hidden="true" size={16} /></Link>
