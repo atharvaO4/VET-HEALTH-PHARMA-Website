@@ -112,3 +112,23 @@
 - `frontend/README.md`, `docs/REQUIREMENTS.md`, `docs/DECISIONS.md`, `docs/PROGRESS.md`
 
 **Next:** Wait for approval before Stage 3.
+
+## 2026-12-13 — Public Frontend Stages 3 and 4
+
+**Done:**
+- Added public product catalogue with text search, category filter, useful empty state, and product detail routes for the existing placeholder entries.
+- Added a separate About page and Contact form with required-field/email validation and visible demo sending, success, and error states. The form clearly states that it does not transmit or store messages.
+- Shared the site header/footer across public routes and changed navigation to the new routes.
+- Added `/admin` with a visibly non-authenticated demo login screen, responsive sidebar, dashboard counts, searchable product table, create/edit form, local image preview, categories and enquiries screens, empty/loading/error states, and a delete confirmation step.
+- Documented that admin changes are in-memory only and not for real product or customer data.
+- Kept all unknown product/company details explicitly marked as placeholders; no API, database, authentication, checkout, or product claims were introduced.
+
+**Files touched:**
+- `frontend/src/app/(site)/` public route pages and shared layout
+- `frontend/src/app/admin/page.tsx`
+- `frontend/src/components/site/` catalogue and contact UI
+- `frontend/src/components/admin/` admin preview UI
+- `frontend/src/content/`, `frontend/README.md`
+- `docs/ARCHITECTURE.md`, `docs/DECISIONS.md`, `docs/PROGRESS.md`
+
+**Next:** Run frontend/backend checks and browser verification; authentication and persistent admin CRUD remain future work.

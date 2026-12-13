@@ -1,5 +1,6 @@
 import { NoiseOverlay } from "@/components/motion/noise-overlay";
 import { SiteHeader } from "@/components/site/site-header";
+import { FooterSection } from "@/components/site/sections/footer-section";
 
 export default function SiteLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
@@ -10,6 +11,7 @@ export default function SiteLayout({ children }: Readonly<{ children: React.Reac
       <SiteHeader />
       <NoiseOverlay />
       {children}
+      <FooterSection />
     </>
   );
 }

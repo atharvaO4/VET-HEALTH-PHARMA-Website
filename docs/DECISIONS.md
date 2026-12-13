@@ -17,3 +17,5 @@
 | 2026-12-12 | Use centrally stored, explicitly marked image/location/origin/email placeholders until approved assets and details are supplied | Prevent invented company facts and unsupported product claims |
 | 2026-12-12 | Store Stage 1 typography, color, radius, and easing values as semantic CSS tokens | Keep the public site visually consistent and easy to adjust |
 | 2026-12-12 | Use native `details` disclosures for homepage product cards until the Stage 3 product-detail route exists | Keep the requested “View details” interaction functional without linking to a route that is not built yet |
+| 2026-12-13 | Keep Stage 3 product and company content clearly marked as placeholders and use the existing typed content modules | Product fields, categories, and approved company information remain open; avoid inventing details or adding a data integration |
+| 2026-12-13 | Keep the Stage 4 admin as an in-memory UI prototype with an explicit no-auth warning | The confirmed requirements call for a UI-only admin preview; authentication and API-backed CRUD must be designed and implemented in a later approved stage |

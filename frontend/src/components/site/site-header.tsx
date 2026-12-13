@@ -27,7 +27,7 @@ export function SiteHeader() {
           ))}
         </div>
       </nav>
-      <Link className={styles.enquire} href="#contact">
+      <Link className={styles.enquire} href="/contact">
         <span>Enquire</span><ArrowUpRight aria-hidden="true" size={16} />
       </Link>
       <button
@@ -45,7 +45,7 @@ export function SiteHeader() {
           {getNavigationItems().map((item) => (
             <Link key={item.href} href={item.href} onClick={() => setMenuOpen(false)}>{item.label}</Link>
           ))}
-          <Link href="#contact" onClick={() => setMenuOpen(false)}>Enquire <ArrowUpRight aria-hidden="true" size={16} /></Link>
+          <Link href="/contact" onClick={() => setMenuOpen(false)}>Enquire <ArrowUpRight aria-hidden="true" size={16} /></Link>
         </nav>
       )}
     </header>

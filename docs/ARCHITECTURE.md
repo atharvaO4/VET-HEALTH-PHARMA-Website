@@ -5,7 +5,8 @@
 - `frontend/` is a self-contained Next.js App Router application for the public website and later admin UI.
 - `backend/` remains a separate FastAPI service; the Stage 1 frontend makes no API or database requests.
 - Frontend routes, components, copy, design tokens, and motion configuration live under `frontend/src/`.
-- Product and admin behavior will connect to the FastAPI API only in later, explicitly approved stages.
+- Stage 3 public catalogue and contact experiences currently read typed placeholders; they do not call the API or persist submissions.
+- Stage 4 `/admin` is a clearly labeled in-memory UI prototype only; it does not provide authentication or API-backed CRUD. Product and admin behavior will connect to FastAPI only in a later, explicitly approved stage.
 
 ## Request Flow
 
