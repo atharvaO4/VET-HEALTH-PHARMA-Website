@@ -73,10 +73,62 @@
 **Files touched:**
 - `docs/PROGRESS.md` (this file)
 
-**Next steps for development:**
-1. Define product fields and categories (open question #1, #2)
-2. Create SQLAlchemy models for products
-3. Generate and run first business migration
-4. Build product CRUD API endpoints
-5. Implement authentication (required before admin endpoints)
-6. Build admin panel endpoints
+**Next steps for development (pending approval):**
+- Pause here until explicit approval for the next frontend stage.
+- Product routes/catalogue, authentication, admin CRUD, and additional API work remain unimplemented in this phase.
+
+## 2026-12-12 — Phase 5: Public Frontend Stage 1
+
+**Done:**
+- Added a separate Next.js 16 App Router app in `frontend/`; kept the FastAPI backend separate and unchanged.
+- Added semantic theme tokens, Inter/Anton typography, responsive navigation, hero, footer, motion primitives, and baseline security headers.
+- Added placeholders for the missing logo, hero imagery, location, origin, and contact details; no company facts or product claims were invented.
+- Added folders for future product, about, contact, and admin stages without implementing those stages.
+- Updated root/frontend READMEs and architecture, requirements, and decisions documentation.
+- Browser-checked desktop (1440px), tablet (768px), and mobile (390px and 320px); no horizontal overflow. Verified the mobile menu opens and closes with Escape.
+- `npm run lint`, `npx tsc --noEmit`, and `npm run build` pass.
+
+**Files touched:**
+- `frontend/`
+- `README.md`, `docs/ARCHITECTURE.md`, `docs/REQUIREMENTS.md`, `docs/DECISIONS.md`, `docs/PROGRESS.md`
+
+**Next:** Stage 2 — homepage Products and About sections.
+
+## 2026-12-12 — Public Frontend Stage 2
+
+**Done:**
+- Added the responsive Products section with three placeholder product cards, 4:5 illustrative visuals, and accessible native detail disclosures.
+- Added the editorial About section using approved-copy placeholders only.
+- Kept all site copy in typed content data and routed header, hero, product, About, and footer reads through `src/lib/home-content.ts` for later API replacement.
+- Added the forest overlay token, fixed-header section anchor offsets, and responsive hover, keyboard-focus, touch, and reduced-motion states.
+- No database, API route, product claims, or product-specific details were added.
+
+**Files touched:**
+- `frontend/src/app/(site)/page.tsx`, `frontend/src/app/globals.css`
+- `frontend/src/content/site.ts`, `frontend/src/lib/home-content.ts`
+- `frontend/src/components/site/sections/products-section.tsx`, `products-section.module.css`
+- `frontend/src/components/site/sections/about-section.tsx`, `about-section.module.css`
+- `frontend/public/assets/product-visual-*.png`
+- `frontend/README.md`, `docs/REQUIREMENTS.md`, `docs/DECISIONS.md`, `docs/PROGRESS.md`
+
+**Next:** Wait for approval before Stage 3.
+
+## 2026-12-13 — Public Frontend Stages 3 and 4
+
+**Done:**
+- Added public product catalogue with text search, category filter, useful empty state, and product detail routes for the existing placeholder entries.
+- Added a separate About page and Contact form with required-field/email validation and visible demo sending, success, and error states. The form clearly states that it does not transmit or store messages.
+- Shared the site header/footer across public routes and changed navigation to the new routes.
+- Added `/admin` with a visibly non-authenticated demo login screen, responsive sidebar, dashboard counts, searchable product table, create/edit form, local image preview, categories and enquiries screens, empty/loading/error states, and a delete confirmation step.
+- Documented that admin changes are in-memory only and not for real product or customer data.
+- Kept all unknown product/company details explicitly marked as placeholders; no API, database, authentication, checkout, or product claims were introduced.
+
+**Files touched:**
+- `frontend/src/app/(site)/` public route pages and shared layout
+- `frontend/src/app/admin/page.tsx`
+- `frontend/src/components/site/` catalogue and contact UI
+- `frontend/src/components/admin/` admin preview UI
+- `frontend/src/content/`, `frontend/README.md`
+- `docs/ARCHITECTURE.md`, `docs/DECISIONS.md`, `docs/PROGRESS.md`
+
+**Next:** Run frontend/backend checks and browser verification; authentication and persistent admin CRUD remain future work.

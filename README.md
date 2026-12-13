@@ -1,6 +1,6 @@
-# Vet Health Pharma — Website Backend
+# Vet Health Pharma Website
 
-Backend API for the Vet Health Pharma veterinary pharmaceutical website. Provides a public product showcase API and a private admin panel API (to be built).
+Repository for the Vet Health Pharma veterinary pharmaceutical website. The public frontend and FastAPI backend are separate applications: the frontend lives in `frontend/`, and the API/database live in `backend/`.
 
 ## Prerequisites
 
@@ -8,6 +8,7 @@ Backend API for the Vet Health Pharma veterinary pharmaceutical website. Provide
 - **uv** ≥ 0.11 (Python package manager) — `pip install uv` or see [uv docs](https://docs.astral.sh/uv/getting-started/installation/)
 - **Docker** ≥ 27 with Compose plugin — [Docker Desktop](https://www.docker.com/products/docker-desktop/) or [Engine](https://docs.docker.com/engine/install/)
 - **Python** 3.13 (managed by uv via `.python-version`)
+- **Node.js** ≥20.9 and npm (for `frontend/`)
 
 ## First-Time Setup (Fresh Clone)
 
@@ -26,6 +27,16 @@ make dev
 The API will be available at `http://127.0.0.1:8000`.
 - Health check: `GET http://127.0.0.1:8000/api/v1/health`
 - API docs: `http://127.0.0.1:8000/docs`
+
+## Frontend (Stages 1–2)
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+The frontend contains the public header, hero, Products and About sections, and footer. Its content and visual assets remain placeholders where company-approved details are not available; it does not yet call the API. See [`frontend/README.md`](frontend/README.md) for the frontend structure, edit locations, and checks.
 
 ## Daily Commands
 
@@ -53,6 +64,9 @@ The API will be available at `http://127.0.0.1:8000`.
 │   ├── ARCHITECTURE.md    # Request flow, code organization
 │   ├── DECISIONS.md       # Dated technical decisions
 │   └── PROGRESS.md        # Work log
+├── frontend/              # Self-contained Next.js app
+│   ├── package.json       # Frontend scripts and dependencies
+│   └── src/               # Routes, components, content, and tokens
 └── backend/               # Self-contained FastAPI app
     ├── pyproject.toml     # Dependencies (managed by uv)
     ├── uv.lock            # Locked dependencies

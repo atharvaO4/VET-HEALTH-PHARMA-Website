@@ -1,0 +1,60 @@
+.reveal {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+:global(.motion-ready) .reveal {
+  opacity: 0;
+  transform: translateY(6.25rem);
+  transition: opacity var(--duration-reveal) var(--ease-editorial), transform var(--duration-reveal) var(--ease-editorial);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+:global(.motion-ready) .reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.float {
+  animation: float-drift var(--duration-float) var(--ease-editorial) infinite alternate;
+}
+
+.parallax { transform: translateY(calc(var(--parallax-offset, 0px) * -1)); }
+
+.stagger > span {
+  display: inline-block;
+  animation: letter-arrive var(--duration-stagger) var(--ease-editorial) both;
+  animation-delay: calc(var(--character-index) * 50ms);
+}
+
+.noise {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  width: 100%;
+  height: 100%;
+  opacity: var(--opacity-noise);
+  pointer-events: none;
+}
+
+@keyframes float-drift {
+  from { transform: translateY(0) rotate(0); }
+  to { transform: translateY(-1.25rem) rotate(5deg); }
+}
+
+@keyframes letter-arrive {
+  from { opacity: 0; transform: translateY(1.5rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .float,
+  .stagger > span,
+  :global(.motion-ready) .reveal,
+  :global(.motion-ready) .reveal.visible {
+    animation: none;
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

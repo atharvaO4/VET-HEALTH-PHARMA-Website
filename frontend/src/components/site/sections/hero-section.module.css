@@ -1,0 +1,115 @@
+.hero {
+  position: relative;
+  display: flex;
+  min-height: 100svh;
+  overflow: hidden;
+  align-items: stretch;
+  border-radius: var(--radius-section) var(--radius-section) 0 0;
+  background: var(--color-sage);
+  color: var(--color-forest);
+}
+
+.inner {
+  display: flex;
+  width: min(100%, 100rem);
+  min-height: 100svh;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2rem;
+  margin: 0 auto;
+  padding: 9rem 3.5rem 2.25rem;
+}
+
+.eyebrow,
+.detailLabel,
+.photo span {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.eyebrow { margin: 0; }
+.mainRow { display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
+
+.title {
+  z-index: 1;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 76%;
+  margin: 0;
+  font-size: clamp(5.5rem, min(23vw, 20svh), 20rem);
+  font-weight: 400;
+  letter-spacing: -0.05em;
+  line-height: 0.91;
+  text-transform: uppercase;
+}
+
+.titleLine { display: block; white-space: nowrap; }
+.photoColumn { position: relative; display: flex; flex: 0 0 20%; flex-direction: column; align-items: center; gap: 1rem; }
+.photoFloat { width: 100%; min-width: 0; }
+.photo1 { width: 96%; }
+.photo2 { width: 84%; align-self: flex-end; }
+.photo3 { width: 76%; align-self: flex-start; }
+.photo {
+  display: grid;
+  min-width: 0;
+  min-height: 8rem;
+  place-items: center;
+  padding: 1rem;
+  border-radius: var(--radius-card);
+  box-shadow: 0 1.5rem 3rem var(--color-forest-shadow);
+  text-align: center;
+}
+.photo span { width: 100%; max-width: 12rem; min-width: 0; overflow-wrap: anywhere; font-size: 0.75rem; }
+.photoTone1 { min-height: 9rem; background: var(--color-cream); }
+.photoTone2 { min-height: 7rem; width: 82%; margin-left: auto; background: var(--color-olive); }
+.photoTone3 { min-height: 6rem; width: 72%; margin-right: auto; background: var(--color-moss); }
+
+.heroBottom { display: grid; grid-template-columns: 1.5fr 1fr auto; align-items: end; gap: 2.5rem; }
+.descriptions { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+.descriptions p { max-width: 24rem; margin: 0; font-size: 1rem; line-height: 1.5; }
+.details { display: flex; justify-content: flex-end; gap: 2rem; }
+.detail { display: flex; flex-direction: column; gap: 0.35rem; min-width: 8rem; font-size: 0.9rem; line-height: 1.5; }
+.detailLabel { font-size: 0.75rem; }
+.scrollLink { display: grid; place-items: center; width: 3rem; height: 3rem; border: 1px solid var(--color-forest); border-radius: var(--radius-circle); color: var(--color-forest); transition: transform 220ms var(--ease-editorial); }
+.scrollLink:hover,
+.scrollLink:focus-visible { transform: translate(2px, 2px); }
+
+@media (max-width: 1000px) {
+  .inner { padding-inline: 2rem; }
+  .title { font-size: clamp(5rem, min(18vw, 20svh), 13rem); }
+  .photoColumn { flex-basis: 22%; }
+  .heroBottom { grid-template-columns: 1fr 1fr; }
+  .descriptions { grid-column: 1 / -1; }
+  .details { grid-column: 1; justify-content: flex-start; }
+  .scrollLink { grid-column: 2; grid-row: 2; justify-self: end; }
+}
+
+@media (max-width: 700px) {
+  .hero { border-radius: var(--radius-section-mobile) var(--radius-section-mobile) 0 0; }
+  .inner { min-height: 100svh; gap: 2.25rem; padding: 7.25rem 1.1rem 1.5rem; }
+  .eyebrow { max-width: 18rem; font-size: 0.75rem; }
+  .mainRow { flex-direction: column; align-items: stretch; gap: 1rem; }
+  .title { max-width: 100%; font-size: clamp(4.4rem, min(21vw, 13svh), 8rem); line-height: 0.91; }
+  .photoColumn { min-height: 8rem; flex-direction: row; justify-content: flex-end; gap: 0.55rem; }
+  .photoFloat { width: 28%; }
+  .photo { min-height: 5.5rem; padding: 0.5rem; border-radius: var(--radius-control); }
+  .photo span { font-size: 0.75rem; letter-spacing: 0.22em; }
+  .photoTone2 { width: 100%; min-height: 6.2rem; }
+  .photoTone3 { width: 100%; min-height: 4.5rem; }
+  .heroBottom { grid-template-columns: 1fr auto; gap: 1.5rem 0.75rem; }
+  .descriptions { grid-column: 1 / -1; gap: 1rem; }
+  .descriptions p { font-size: 1rem; }
+  .details { grid-column: 1; flex-wrap: wrap; gap: 1rem; }
+  .detail { min-width: 7rem; font-size: 0.8rem; }
+  .scrollLink { grid-column: 2; grid-row: 2; }
+}
+
+@media (max-width: 390px) {
+  .title { font-size: clamp(3.8rem, 20vw, 5rem); }
+  .descriptions { grid-template-columns: 1fr; }
+}

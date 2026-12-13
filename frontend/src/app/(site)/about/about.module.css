@@ -1,0 +1,8 @@
+.page { min-height: 75vh; padding: 12rem 3.5rem 8rem; background: var(--color-cream); color: var(--color-forest); }
+.content { width: min(100%, 80rem); margin: 0 auto; }
+.eyebrow { margin: 0 0 1.5rem; font-size: .75rem; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; }
+.content h1 { max-width: 72rem; margin: 0; font-size: clamp(4rem, 11vw, 10rem); font-weight: 400; letter-spacing: -.05em; line-height: .88; }
+.copy { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 2rem; max-width: 58rem; margin: 4rem 0 0 auto; }
+.copy p { margin: 0; font-size: clamp(1rem, 1.5vw, 1.2rem); line-height: 1.65; }
+.note { display: inline-flex; margin: 4rem 0 0; padding: .65rem .85rem; border: 1px solid var(--color-forest-divider); border-radius: var(--radius-control); font-size: .7rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+@media (max-width: 680px) { .page { padding: 9rem 1.1rem 5rem; } .content h1 { font-size: clamp(3.5rem, 15vw, 6rem); } .copy { grid-template-columns: 1fr; gap: 1.25rem; margin-top: 2.5rem; } .note { margin-top: 2.5rem; } }

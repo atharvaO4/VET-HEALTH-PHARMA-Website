@@ -1,0 +1,64 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: var(--font-inter);
+  --font-serif: var(--font-anton);
+  --font-mono: var(--font-inter);
+  --color-background: var(--color-cream);
+  --color-foreground: var(--color-forest);
+  --color-primary: var(--color-forest);
+  --color-primary-foreground: var(--color-cream);
+  --color-secondary: var(--color-sage);
+  --color-secondary-foreground: var(--color-forest);
+  --color-muted: var(--color-olive);
+  --color-muted-foreground: var(--color-forest);
+  --color-accent: var(--color-moss);
+  --color-accent-foreground: var(--color-forest);
+  --color-card: var(--color-cream);
+  --color-card-foreground: var(--color-forest);
+  --color-popover: var(--color-cream);
+  --color-popover-foreground: var(--color-forest);
+  --color-border: color-mix(in srgb, var(--color-forest) 20%, transparent);
+  --color-input: color-mix(in srgb, var(--color-forest) 28%, transparent);
+  --color-ring: var(--color-forest);
+}
+
+:root {
+  --color-forest: #01472e;
+  --color-sage: #ccd5ae;
+  --color-olive: #e9edc9;
+  --color-cream: #fefae0;
+  --color-moss: #a3b18a;
+  --color-nav-glass: #ffffff1a;
+  --color-cream-outline: rgb(254 250 224 / 22%);
+  --color-forest-shadow: rgb(1 71 46 / 20%);
+  --color-forest-overlay: rgb(1 71 46 / 30%);
+  --color-forest-divider: rgb(204 213 174 / 42%);
+  --opacity-noise: 0.04;
+  --duration-reveal: 1.2s;
+  --duration-float: 8s;
+  --duration-stagger: 800ms;
+  --radius-section: 5rem;
+  --radius-section-mobile: 2.5rem;
+  --radius-card: 2.5rem;
+  --radius-control: 999px;
+  --radius-circle: 50%;
+  --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
+
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; color: var(--color-forest); font-family: var(--font-inter), sans-serif; }
+a { color: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 2px solid var(--color-forest); outline-offset: 4px; }
+::selection { background: var(--color-forest); color: var(--color-cream); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}

@@ -1,0 +1,41 @@
+.footer {
+  padding: 5rem 3.5rem 1.5rem;
+  border-radius: var(--radius-section) var(--radius-section) 0 0;
+  background: var(--color-forest);
+  color: var(--color-sage);
+}
+
+.topGrid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 2rem;
+  padding-bottom: 6rem;
+}
+
+.enquiry { grid-column: span 6; }
+.eyebrow { margin: 0 0 1.5rem; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.25em; text-transform: uppercase; }
+.enquiry h2 { max-width: 40rem; margin: 0 0 3.5rem; font-size: clamp(3.5rem, 8vw, 8rem); font-weight: 400; letter-spacing: -0.045em; line-height: 0.88; }
+.emailLink { display: flex; width: min(100%, 32rem); align-items: center; justify-content: space-between; gap: 1rem; padding: 0 0 0.9rem; border-bottom: 1px solid var(--color-sage); color: var(--color-sage); font-size: 1.15rem; text-decoration: none; transition: transform 220ms var(--ease-editorial); }
+.emailLink:hover,
+.emailLink:focus-visible { transform: translateY(-2px); }
+.linkArea { grid-column: span 6; display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; padding: 0.25rem 0 0 4rem; }
+.linkColumn { display: flex; flex-direction: column; align-items: flex-start; gap: 1.1rem; }
+.linkColumn .eyebrow { margin-bottom: 0.6rem; }
+.linkColumn a,
+.bottomLine a { color: var(--color-sage); text-decoration: none; }
+.linkColumn a { font-size: 1rem; line-height: 1.5; transition: transform 220ms var(--ease-editorial); }
+.linkColumn a:hover,
+.linkColumn a:focus-visible { transform: translateX(3px); }
+.bottomLine { display: grid; grid-template-columns: 2fr auto 1fr; align-items: center; gap: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--color-forest-divider); font-size: 0.75rem; line-height: 1.5; }
+.signature { justify-self: end; letter-spacing: 0.2em; text-transform: uppercase; }
+
+@media (max-width: 760px) {
+  .footer { padding: 3.5rem 1.2rem 1.1rem; border-radius: var(--radius-section-mobile) var(--radius-section-mobile) 0 0; }
+  .topGrid { grid-template-columns: 1fr; gap: 3rem; padding-bottom: 4rem; }
+  .enquiry,
+  .linkArea { grid-column: 1 / -1; }
+  .enquiry h2 { margin-bottom: 2.5rem; font-size: clamp(3.25rem, 14vw, 6rem); }
+  .linkArea { padding-left: 0; }
+  .bottomLine { grid-template-columns: 1fr auto; gap: 0.7rem 1rem; font-size: 0.75rem; }
+  .signature { grid-column: 1 / -1; justify-self: start; }
+}
