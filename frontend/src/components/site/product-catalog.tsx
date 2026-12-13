@@ -2,19 +2,92 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Search } from "lucide-react";
-import { publicProducts } from "@/content/public-pages";
 import styles from "./product-catalog.module.css";
+
+export interface Product {
+  id: string;
+  name: string;
+  category: string;
+  description: string;
+  composition: string;
+  target_species: string;
+  pack_size: string;
+  image_src: string;
+  is_active: boolean;
+}
+
+interface ProductsResponse {
+  products: Product[];
+  total: number;
+}
+
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000";
 
 export function ProductCatalog() {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("All categories");
-  const categories = ["All categories", ...new Set(publicProducts.map((product) => product.category))];
-  const products = useMemo(() => publicProducts.filter((product) => {
-    const matchesQuery = `${product.name} ${product.category} ${product.description}`.toLowerCase().includes(query.toLowerCase());
-    return matchesQuery && (category === "All categories" || product.category === category);
-  }), [category, query]);
+  const [products, setProducts] = useState<Product[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    async function fetchProducts() {
+      try {
+        setLoading(true);
+        const response = await fetch(`${API_BASE}/api/v1/products`);
+        if (!response.ok) {
+          throw new Error("Failed to fetch products");
+        }
+        const data: ProductsResponse = await response.json();
+        setProducts(data.products);
+      } catch (err) {
+        setError(err instanceof Error ? err.message : "Unknown error");
+      } finally {
+        setLoading(false);
+      }
+    }
+    fetchProducts();
+  }, []);
+
+  const categories = useMemo(
+    () => ["All categories", ...new Set(products.map((product) => product.category))],
+    [products]
+  );
+
+  const filteredProducts = useMemo(
+    () =>
+      products.filter((product) => {
+        const matchesQuery = `${product.name} ${product.category} ${product.description}`
+          .toLowerCase()
+          .includes(query.toLowerCase());
+        return matchesQuery && (category === "All categories" || product.category === category);
+      }),
+    [category, query, products]
+  );
+
+  if (loading) {
+    return (
+      <main id="main-content" className={styles.page}>
+        <div className={styles.loading}>Loading products...</div>
+      </main>
+    );
+  }
+
+  if (error) {
+    return (
+      <main id="main-content" className={styles.page}>
+        <div className={styles.error} role="alert">
+          <h2>Unable to load products</h2>
+          <p>{error}</p>
+          <button type="button" onClick={() => window.location.reload()}>
+            Retry
+          </button>
+        </div>
+      </main>
+    );
+  }
 
   return (
     <main id="main-content" className={styles.page}>
@@ -32,16 +105,18 @@ export function ProductCatalog() {
         <label className={styles.category}>
           <span className="sr-only">Filter by category</span>
           <select value={category} onChange={(event) => setCategory(event.target.value)}>
-            {categories.map((option) => <option key={option}>{option}</option>)}
+            {categories.map((option) => (
+              <option key={option}>{option}</option>
+            ))}
           </select>
         </label>
       </div>
-      {products.length > 0 ? (
+      {filteredProducts.length > 0 ? (
         <div className={styles.grid}>
-          {products.map((product) => (
+          {filteredProducts.map((product) => (
             <Link className={styles.card} key={product.id} href={`/products/${product.id}`}>
               <span className={styles.image}>
-                <Image src={product.imageSrc} alt={product.imageAlt} fill sizes="(max-width: 700px) 100vw, (max-width: 1000px) 50vw, 33vw" />
+                <Image src={product.image_src} alt={product.name} fill sizes="(max-width: 700px) 100vw, (max-width: 1000px) 50vw, 33vw" />
                 <span className={styles.imageNote}>Illustrative visual · not an actual product</span>
               </span>
               <span className={styles.categoryName}>{product.category}</span>

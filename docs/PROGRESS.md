@@ -132,3 +132,33 @@
 - `docs/ARCHITECTURE.md`, `docs/DECISIONS.md`, `docs/PROGRESS.md`
 
 **Next:** Run frontend/backend checks and browser verification; authentication and persistent admin CRUD remain future work.
+
+## 2026-12-13 — Backend-Frontend Connection (Product API)
+
+**Done:**
+- Added Product SQLAlchemy model (`app/models/product.py`) with fields matching frontend AdminProduct type
+- Added Pydantic schemas (`app/schemas/product.py`): ProductCreate, ProductUpdate, ProductResponse, ProductListResponse
+- Added product service layer (`app/services/product.py`): CRUD operations
+- Added product API routes (`app/api/v1/routes/products.py`): GET /products, GET /products/{id}, POST, PATCH, DELETE
+- Generated and ran Alembic migration: `20261213_1748_810d8a48d15f_add_products_table`
+- Seeded database with 3 placeholder products matching frontend data
+- Updated frontend to fetch from backend API:
+  - `ProductCatalog` component (client-side fetch with search/filter)
+  - `ProductsSection` on homepage (server-side fetch)
+  - Product detail page `/products/[slug]` (server-side fetch with ISR)
+  - Added `NEXT_PUBLIC_API_URL` env config for frontend
+- Verified: Backend API returns products, frontend home page displays API data
+
+**Files touched:**
+- `backend/app/models/product.py`, `backend/app/schemas/product.py`, `backend/app/services/product.py`
+- `backend/app/api/v1/routes/products.py`, `backend/app/api/v1/router.py`, `backend/app/api/v1/routes/__init__.py`
+- `backend/app/models/__init__.py`, `backend/app/schemas/__init__.py`, `backend/app/services/__init__.py`
+- `backend/alembic/env.py`, `backend/alembic/versions/20261213_1748_810d8a48d15f_add_products_table.py`
+- `backend/scripts/seed_products.py`
+- `frontend/src/components/site/product-catalog.tsx`
+- `frontend/src/components/site/sections/products-section.tsx`
+- `frontend/src/app/(site)/products/[slug]/page.tsx`
+- `frontend/.env.example`
+- `docs/PROGRESS.md`
+
+**Next:** Add product tests, authentication for admin endpoints, admin panel API integration

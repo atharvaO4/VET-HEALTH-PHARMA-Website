@@ -9,6 +9,7 @@ from alembic import context
 # Add backend to path so we can import app
 sys.path.append(str(Path(__file__).resolve().parents[1]))
 
+import app.models  # noqa: F401 - import models to register them with Base.metadata
 from app.core.config import settings
 from app.db.base import Base
 
