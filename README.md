@@ -17,37 +17,40 @@ Repository for the Vet Health Pharma veterinary pharmaceutical website. The publ
 git clone <this-repo>
 cd VET-HEALTH-PHARMA-Website
 
-# 2. Run setup (creates .env files, installs deps, starts DB, runs migrations)
+# 2. Run setup (creates .env files, installs deps, starts DB, runs migrations, seeds data)
 make setup
 
-# 3. Start development server
+# 3. Start backend API (in one terminal)
 make dev
+
+# 4. Start frontend (in another terminal)
+cd frontend && npm run dev
 ```
 
 The API will be available at `http://127.0.0.1:8000`.
 - Health check: `GET http://127.0.0.1:8000/api/v1/health`
+- Products API: `GET http://127.0.0.1:8000/api/v1/products`
 - API docs: `http://127.0.0.1:8000/docs`
 
-## Frontend (Stages 1–2)
-
-```bash
-cd frontend
-npm install
-npm run dev
-```
-
-The frontend contains the public header, hero, Products and About sections, and footer. Its content and visual assets remain placeholders where company-approved details are not available; it does not yet call the API. See [`frontend/README.md`](frontend/README.md) for the frontend structure, edit locations, and checks.
+The frontend will be available at `http://127.0.0.1:3000`.
+- Homepage with products from API
+- Product catalog: `http://127.0.0.1:3000/products`
+- Admin preview: `http://127.0.0.1:3000/admin`
 
 ## Daily Commands
 
 | Command | Description |
 |---------|-------------|
-| `make dev` | Start API with auto-reload |
+| `make dev` | Start backend API with auto-reload |
 | `make db-up` | Start PostgreSQL container |
 | `make db-down` | Stop PostgreSQL container |
-| `make lint` | Run Ruff check + format check |
-| `make test` | Run pytest |
-| `make check` | Run lint + test |
+| `make lint` | Run Ruff check + format check (backend) |
+| `make test` | Run pytest (backend) |
+| `make check` | Run lint + test (backend) |
+| `make seed` | Seed database with sample products (backend) |
+| `cd frontend && npm run dev` | Start frontend dev server |
+| `cd frontend && npm run build` | Build frontend for production |
+| `cd frontend && npm run lint` | Run ESLint (frontend) |
 
 ## Folder Guide
 
@@ -66,6 +69,7 @@ The frontend contains the public header, hero, Products and About sections, and 
 │   └── PROGRESS.md        # Work log
 ├── frontend/              # Self-contained Next.js app
 │   ├── package.json       # Frontend scripts and dependencies
+│   ├── .env.example       # Frontend env template (API URL)
 │   └── src/               # Routes, components, content, and tokens
 └── backend/               # Self-contained FastAPI app
     ├── pyproject.toml     # Dependencies (managed by uv)
@@ -82,6 +86,7 @@ The frontend contains the public header, hero, Products and About sections, and 
     │   ├── models/        # SQLAlchemy models
     │   ├── schemas/       # Pydantic schemas
     │   └── services/      # Business logic
+    ├── scripts/           # Utility scripts (seed, etc.)
     └── tests/             # Pytest suite
 ```
 
@@ -147,6 +152,24 @@ uv run alembic history
 # uv run alembic upgrade head
 ```
 
+### Port 3000 or 8000 Already in Use
+
+```bash
+# Kill existing processes
+pkill -f "next dev"
+pkill -f "uvicorn"
+
+# Or use different ports in .env files
+```
+
+### Frontend Can't Connect to Backend
+
+Ensure both servers are running:
+- Backend: `http://127.0.0.1:8000/api/v1/health` returns `{"status":"ok","database":"ok"}`
+- Frontend: `http://127.0.0.1:3000` loads
+
+Check CORS: backend `.env` should have `CORS_ORIGINS=http://localhost:3000,http://127.0.0.1:3000`
+
 ## Environment Variables
 
 ### Root `.env` (for Docker Compose)
@@ -163,7 +186,13 @@ uv run alembic history
 | Variable | Default | Description |
 |----------|---------|-------------|
 | `DATABASE_URL` | `postgresql+psycopg://vethealth:vethealth@127.0.0.1:5432/vethealth` | SQLAlchemy connection string |
-| `CORS_ORIGINS` | `http://localhost:3000` | Comma-separated allowed origins |
-| `ENVIRONMENT` | `development` | `development` or `production` |
+| `CORS_ORIGINS` | `http://localhost:3000,http://127.0.0.1:3000` | Comma-separated allowed origins |
+| `ENVIRONMENT` | `development` | `development`, `production`, or `test` |
+
+### Frontend `.env` (for Next.js app)
+
+| Variable | Default | Description |
+|----------|---------|-------------|
+| `NEXT_PUBLIC_API_URL` | `http://127.0.0.1:8000` | Backend API base URL |
 
 **Never commit real `.env` files.** Only `.env.example` templates are tracked.

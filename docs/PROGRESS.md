@@ -162,3 +162,32 @@
 - `docs/PROGRESS.md`
 
 **Next:** Add product tests, authentication for admin endpoints, admin panel API integration
+
+## 2026-12-14 — Local Development Fixes & Documentation
+
+**Done:**
+- Fixed `Makefile`: `uv sync` now runs from `backend/` directory (was running from root)
+- Added `make seed` target to seed database with sample products
+- Fixed CORS configuration: Added both `http://localhost:3000` and `http://127.0.0.1:3000` to allowed origins
+- Added comprehensive product API tests (7 new tests covering CRUD operations)
+- Fixed linting issues in new test files
+- Updated root `README.md` with complete setup instructions, troubleshooting, and environment variables
+- Updated `backend/README.md` with product API endpoints, seed command, and project structure
+- Verified full stack works: `make setup` → `make dev` + `npm run dev` → frontend fetches products from API
+
+**Files touched:**
+- `Makefile` (added `seed` target, fixed `setup` command)
+- `backend/app/core/config.py` (CORS origins)
+- `backend/.env.example` (CORS origins)
+- `backend/tests/test_products.py` (new - 7 tests)
+- `backend/scripts/seed_products.py` (lint fixes)
+- `README.md` (complete rewrite with setup, commands, troubleshooting)
+- `backend/README.md` (API endpoints, seed command, structure)
+- `docs/PROGRESS.md` (this entry)
+
+**All Checks Pass:**
+- Backend: 9 tests pass, Ruff lint clean, format clean
+- Frontend: ESLint clean, TypeScript clean, build succeeds
+- Full integration: Backend API serves 3 products, Frontend displays them on homepage and catalog page
+
+**Next:** Authentication for admin endpoints, admin panel API integration, real product data
