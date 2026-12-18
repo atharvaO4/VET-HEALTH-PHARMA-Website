@@ -6,59 +6,141 @@
 
 @theme inline {
   --font-sans: var(--font-inter);
-  --font-serif: var(--font-anton);
+  --font-serif: var(--font-playfair);
   --font-mono: var(--font-inter);
-  --color-background: var(--color-cream);
-  --color-foreground: var(--color-forest);
-  --color-primary: var(--color-forest);
-  --color-primary-foreground: var(--color-cream);
-  --color-secondary: var(--color-sage);
-  --color-secondary-foreground: var(--color-forest);
-  --color-muted: var(--color-olive);
-  --color-muted-foreground: var(--color-forest);
-  --color-accent: var(--color-moss);
-  --color-accent-foreground: var(--color-forest);
-  --color-card: var(--color-cream);
-  --color-card-foreground: var(--color-forest);
-  --color-popover: var(--color-cream);
-  --color-popover-foreground: var(--color-forest);
-  --color-border: color-mix(in srgb, var(--color-forest) 20%, transparent);
-  --color-input: color-mix(in srgb, var(--color-forest) 28%, transparent);
-  --color-ring: var(--color-forest);
+  --color-background: #ffffff;
+  --color-foreground: var(--color-dark-green);
+  --color-primary: var(--color-olive-brand);
+  --color-primary-foreground: #ffffff;
+  --color-secondary: var(--color-light-green);
+  --color-secondary-foreground: var(--color-dark-green);
+  --color-muted: var(--color-light-green);
+  --color-muted-foreground: var(--color-ink-muted);
+  --color-accent: var(--color-pistachio);
+  --color-accent-foreground: var(--color-dark-green);
+  --color-card: #ffffff;
+  --color-card-foreground: var(--color-dark-green);
+  --color-popover: #ffffff;
+  --color-popover-foreground: var(--color-dark-green);
+  --color-border: #e2e8d7;
+  --color-input: #dce5ce;
+  --color-ring: var(--color-olive-brand);
 }
 
 :root {
-  --color-forest: #01472e;
-  --color-sage: #ccd5ae;
-  --color-olive: #e9edc9;
-  --color-cream: #fefae0;
-  --color-moss: #a3b18a;
-  --color-nav-glass: #ffffff1a;
-  --color-cream-outline: rgb(254 250 224 / 22%);
-  --color-forest-shadow: rgb(1 71 46 / 20%);
-  --color-forest-overlay: rgb(1 71 46 / 30%);
-  --color-forest-divider: rgb(204 213 174 / 42%);
-  --opacity-noise: 0.04;
-  --duration-reveal: 1.2s;
+  /* Finalized VETHEALTH PHARMA Brand Palette */
+  --color-pistachio: #c5dda5;
+  --color-olive-brand: #829b59;
+  --color-bg: #ffffff;
+  --color-deep-olive: #536c3b;
+  --color-light-green: #dce9c9;
+  --color-dark-green: #35462c;
+  --color-footer-dark: #26351f;
+
+  /* Semantic aliases */
+  --color-forest: var(--color-dark-green);
+  --color-sage: var(--color-pistachio);
+  --color-olive: var(--color-light-green);
+  --color-moss: var(--color-olive-brand);
+  --color-surface: #ffffff;
+  --color-card-soft: #ffffff;
+  --color-ink-muted: #65725a;
+  --color-line: #e2e8d7;
+
+  /* Surfaces, borders, shadows */
+  --color-nav-glass: rgb(255 255 255 / 96%);
+  --color-cream-outline: #e2e8d7;
+  --color-forest-shadow: rgb(45 62 31 / 10%);
+  --color-forest-overlay: rgb(35 48 28 / 38%);
+  --color-forest-divider: #dce5ce;
+  --color-footer-divider: rgb(220 233 201 / 18%);
+
+  /* Motion & geometry */
+  --opacity-noise: 0.015;
+  --duration-reveal: 0.85s;
   --duration-float: 8s;
-  --duration-stagger: 800ms;
-  --radius-section: 5rem;
-  --radius-section-mobile: 2.5rem;
-  --radius-card: 2.5rem;
+  --duration-stagger: 650ms;
+  --radius-section: 2.5rem;
+  --radius-section-mobile: 1.5rem;
+  --radius-card: 1.15rem;
   --radius-control: 999px;
   --radius-circle: 50%;
   --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
-
 }
 
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body { margin: 0; color: var(--color-forest); font-family: var(--font-inter), sans-serif; }
-a { color: inherit; }
-button, a { -webkit-tap-highlight-color: transparent; }
-:focus-visible { outline: 2px solid var(--color-forest); outline-offset: 4px; }
-::selection { background: var(--color-forest); color: var(--color-cream); }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: #ffffff;
+  color: var(--color-dark-green);
+  font-family: var(--font-inter), system-ui, sans-serif;
+  line-height: 1.65;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-playfair), Georgia, serif;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  color: var(--color-dark-green);
+}
+
+a {
+  color: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-olive-brand);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--color-dark-green);
+  color: var(--color-bg);
+}
+
+/* Smooth full-bleed framing helper hiding thin white crop edges on supplied JPEGs */
+.vet-photo-crop {
+  object-fit: cover;
+  object-position: center;
+  transform: scale(1.08);
+  transition: transform 600ms var(--ease-editorial);
+}
+
+main > section {
+  animation: sectionFadeIn 0.65s var(--ease-editorial) both;
+}
+
+@keyframes sectionFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
+  html {
+    scroll-behavior: auto;
+  }
+
+  main > section {
+    animation: none;
+  }
 }

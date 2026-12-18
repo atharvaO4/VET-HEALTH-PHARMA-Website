@@ -1,0 +1,772 @@
+.container {
+  width: min(1680px, 97%);
+  margin: 0 auto;
+}
+
+.block {
+  padding: 48px 0;
+  background: #ffffff;
+}
+
+.blockSoft {
+  padding: 48px 0;
+  background: #ffffff;
+  border-top: 1px solid var(--color-line);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 10px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-deep-olive);
+}
+
+.eyebrow::before {
+  content: "";
+  width: 26px;
+  height: 1px;
+  background: var(--color-olive-brand);
+}
+
+.splitHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px 24px;
+  margin-bottom: 22px;
+}
+
+.splitHead h2 {
+  margin: 0;
+  font-size: clamp(30px, 3.2vw, 44px);
+  line-height: 1.08;
+}
+
+.splitDesc {
+  max-width: 460px;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--color-ink-muted);
+}
+
+.btnPrimary,
+.btnOutline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 180ms ease, background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+.btnPrimary {
+  border: 1.5px solid var(--color-dark-green);
+  background: var(--color-dark-green);
+  color: #ffffff;
+}
+
+.btnPrimary:hover {
+  background: var(--color-deep-olive);
+  border-color: var(--color-deep-olive);
+  transform: translateY(-2px);
+}
+
+.btnOutline {
+  border: 1.5px solid #a9ba8b;
+  background: transparent;
+  color: var(--color-dark-green);
+}
+
+.btnOutline:hover {
+  background: var(--color-dark-green);
+  border-color: var(--color-dark-green);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+/* 1. 4-Column Compact Portrait Gallery (Categories) */
+.galleryGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.galleryCard {
+  position: relative;
+  display: flex;
+  min-height: 270px;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  padding: 16px;
+  border-radius: 18px;
+  background: var(--color-light-green);
+  color: #ffffff;
+  text-decoration: none;
+  transition: transform 280ms var(--ease-editorial), box-shadow 280ms ease;
+}
+
+.galleryCard img {
+  transition: transform 600ms var(--ease-editorial);
+}
+
+.galleryCard:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 22px 46px var(--color-forest-shadow);
+}
+
+.galleryCard:hover img {
+  transform: scale(1.13);
+}
+
+.galleryScrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgb(20 30 16 / 18%) 0%, rgb(20 30 16 / 20%) 40%, rgb(20 30 16 / 88%) 100%);
+}
+
+.galleryTop {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.galleryIcon,
+.galleryArrow {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 90%);
+  color: var(--color-dark-green);
+  transition: transform 200ms ease, background-color 200ms ease;
+}
+
+.galleryCard:hover .galleryArrow {
+  background: var(--color-pistachio);
+  transform: rotate(12deg);
+}
+
+.galleryBottom {
+  position: relative;
+  z-index: 2;
+}
+
+.galleryTag {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--color-pistachio);
+  color: var(--color-dark-green);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.galleryBottom h3 {
+  margin: 0 0 4px;
+  color: #ffffff;
+  font-size: 20px;
+}
+
+.galleryBottom p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: #e4edd9;
+}
+
+/* 2. Who We Are — Architectural Split + Floating Accent Card */
+.commitInner {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  align-items: center;
+  gap: clamp(24px, 4vw, 56px);
+}
+
+.commitMediaWrap {
+  position: relative;
+  padding-bottom: 28px;
+}
+
+.commitImg {
+  position: relative;
+  min-height: 430px;
+  overflow: hidden;
+  border-radius: 20px 88px 20px 20px;
+  background: var(--color-light-green);
+  box-shadow: 0 18px 46px var(--color-forest-shadow);
+}
+
+.commitFloatCard {
+  position: relative;
+  z-index: 2;
+  max-width: 340px;
+  margin: -54px 0 0 24px;
+  padding: 18px 22px;
+  border-radius: 16px;
+  background: var(--color-dark-green);
+  color: #ffffff;
+  box-shadow: 0 18px 36px rgb(20 30 16 / 24%);
+}
+
+.floatLabel {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-pistachio);
+}
+
+.commitFloatCard strong {
+  font-family: var(--font-playfair), Georgia, serif;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.commitTxt {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.commitTxt h2 {
+  margin: 0;
+  font-size: clamp(32px, 3.4vw, 46px);
+  line-height: 1.08;
+}
+
+.commitTxt > p {
+  max-width: 600px;
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.75;
+  color: var(--color-ink-muted);
+}
+
+.commitPillars {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 6px 0 8px;
+}
+
+.commitPillar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--color-line);
+  border-radius: 14px;
+  background: #ffffff;
+}
+
+.sico {
+  display: grid;
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--color-light-green);
+  color: var(--color-dark-green);
+}
+
+.commitPillar strong {
+  display: block;
+  font-size: 13px;
+  color: var(--color-dark-green);
+}
+
+.commitPillar span {
+  font-size: 11.5px;
+  color: var(--color-ink-muted);
+}
+
+/* 3. Our Expertise — 3-Column Visual Pillar Showcase */
+.expertiseGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.expCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--color-line);
+  border-radius: 20px;
+  background: #ffffff;
+  text-decoration: none;
+  transition: transform 260ms var(--ease-editorial), box-shadow 260ms ease, border-color 260ms ease;
+}
+
+.expCard:hover {
+  border-color: #c5d5ae;
+  transform: translateY(-5px);
+  box-shadow: 0 20px 44px var(--color-forest-shadow);
+}
+
+.expMedia {
+  position: relative;
+  height: 200px;
+  overflow: hidden;
+  background: var(--color-light-green);
+}
+
+.expMedia img {
+  transition: transform 550ms var(--ease-editorial);
+}
+
+.expCard:hover .expMedia img {
+  transform: scale(1.12);
+}
+
+.expNum {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 2;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 92%);
+  color: var(--color-dark-green);
+  font-family: var(--font-playfair), Georgia, serif;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.expBadge {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  width: 46px;
+  height: 46px;
+  place-items: center;
+  margin: -23px 0 0 22px;
+  border: 4px solid #ffffff;
+  border-radius: 50%;
+  background: var(--color-dark-green);
+  color: var(--color-pistachio);
+  transition: transform 220ms ease, background-color 220ms ease;
+}
+
+.expCard:hover .expBadge {
+  background: var(--color-deep-olive);
+  transform: scale(1.06);
+}
+
+.expBody {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 12px 22px 22px;
+}
+
+.expBody h3 {
+  margin: 6px 0 8px;
+  font-size: 22px;
+  line-height: 1.25;
+}
+
+.expBody p {
+  margin: 0 0 14px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--color-ink-muted);
+}
+
+.expTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.expTags span {
+  padding: 4px 10px;
+  border: 1px solid var(--color-line);
+  border-radius: 999px;
+  background: var(--color-light-green);
+  color: var(--color-dark-green);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* 4. Why VetHealth Pharma — Compact Visual Split + 3x2 Strip */
+.whyCompact {
+  display: grid;
+  grid-template-columns: 0.72fr 1.28fr;
+  gap: 18px;
+  align-items: stretch;
+}
+
+.whyVisual {
+  position: relative;
+  display: flex;
+  min-height: 280px;
+  align-items: flex-end;
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--color-dark-green);
+  color: #ffffff;
+}
+
+.whyScrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgb(20 30 16 / 26%) 0%, rgb(20 30 16 / 90%) 100%);
+}
+
+.whyVisualBody {
+  position: relative;
+  z-index: 2;
+  padding: 24px;
+}
+
+.eyebrowLight {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-pistachio);
+}
+
+.eyebrowLight::before {
+  content: "";
+  width: 20px;
+  height: 1px;
+  background: var(--color-pistachio);
+}
+
+.whyVisualBody h2 {
+  margin: 0 0 8px;
+  color: #ffffff;
+  font-size: clamp(24px, 2.4vw, 32px);
+  line-height: 1.12;
+}
+
+.whyVisualBody p {
+  margin: 0 0 16px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #dce5d1;
+}
+
+.btnLightSm {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: var(--color-pistachio);
+  color: var(--color-dark-green);
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 160ms ease, transform 160ms ease;
+}
+
+.btnLightSm:hover {
+  background: #ffffff;
+  transform: translateY(-1px);
+}
+
+.valuesCompactGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.valueCompactCard {
+  position: relative;
+  overflow: hidden;
+  padding: 18px;
+  border: 1px solid var(--color-line);
+  border-radius: 16px;
+  background: #ffffff;
+  transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
+}
+
+.valueCompactCard:hover {
+  border-color: #c5d5ae;
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px var(--color-forest-shadow);
+}
+
+.valueTop {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.valueNum {
+  font-family: var(--font-playfair), Georgia, serif;
+  font-size: 22px;
+  line-height: 1;
+  color: var(--color-olive-brand);
+}
+
+.valueLine {
+  flex: 1;
+  height: 1px;
+  background: var(--color-line);
+}
+
+.valueCompactCard h3 {
+  margin: 0 0 4px;
+  font-size: 17px;
+}
+
+.valueCompactCard p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--color-ink-muted);
+}
+
+/* 5. Our Markets — Compact 4-Card Visual Strip */
+.marketsCompactGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.marketCompactCard {
+  position: relative;
+  display: flex;
+  height: 200px;
+  align-items: flex-end;
+  overflow: hidden;
+  padding: 16px;
+  border-radius: 18px;
+  background: var(--color-light-green);
+  color: #ffffff;
+  text-decoration: none;
+  transition: transform 240ms var(--ease-editorial), box-shadow 240ms ease;
+}
+
+.marketCompactCard:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 36px var(--color-forest-shadow);
+}
+
+.marketCompactCard:hover img {
+  transform: scale(1.12);
+}
+
+.marketCompactScrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 22%, rgb(20 30 16 / 88%) 100%);
+}
+
+.marketCompactBody {
+  position: relative;
+  z-index: 2;
+}
+
+.marketCompactTag {
+  display: inline-block;
+  margin-bottom: 6px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--color-pistachio);
+  color: var(--color-dark-green);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.marketCompactBody h3 {
+  margin: 0;
+  color: #ffffff;
+  font-size: 18px;
+  line-height: 1.25;
+}
+
+/* 6. News & Insights — Magazine Layout */
+.magazineGrid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 20px;
+  align-items: stretch;
+}
+
+.magLead {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--color-line);
+  border-radius: 20px;
+  background: #ffffff;
+  text-decoration: none;
+  transition: transform 240ms ease, box-shadow 240ms ease;
+}
+
+.magLead:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 42px var(--color-forest-shadow);
+}
+
+.magLeadImg {
+  position: relative;
+  min-height: 290px;
+  flex: 1;
+  overflow: hidden;
+  background: var(--color-light-green);
+}
+
+.magLeadBody {
+  padding: 24px;
+}
+
+.magLeadBody h3 {
+  margin: 8px 0;
+  font-size: 25px;
+  line-height: 1.22;
+}
+
+.magLeadBody p {
+  margin: 0 0 14px;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--color-ink-muted);
+}
+
+.magStack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.magRow {
+  display: grid;
+  flex: 1;
+  grid-template-columns: 185px 1fr;
+  overflow: hidden;
+  border: 1px solid var(--color-line);
+  border-radius: 18px;
+  background: #ffffff;
+  text-decoration: none;
+  transition: transform 220ms ease, box-shadow 220ms ease;
+}
+
+.magRow:hover {
+  transform: translateX(4px);
+  box-shadow: 0 14px 32px var(--color-forest-shadow);
+}
+
+.magRowImg {
+  position: relative;
+  min-height: 170px;
+  overflow: hidden;
+  background: var(--color-light-green);
+}
+
+.magRowBody {
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+}
+
+.magRowBody h3 {
+  margin: 6px 0;
+  font-size: 19px;
+  line-height: 1.25;
+}
+
+.magRowBody p {
+  margin: 0 0 12px;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--color-ink-muted);
+}
+
+.cardTag {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-olive-brand);
+}
+
+.linkText {
+  margin-top: auto;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-deep-olive);
+}
+
+@media (max-width: 1080px) {
+  .galleryGrid,
+  .expertiseGrid,
+  .marketsCompactGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .whyCompact,
+  .commitInner,
+  .magazineGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .valuesCompactGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .block,
+  .blockSoft {
+    padding: 40px 0;
+  }
+
+  .galleryGrid,
+  .expertiseGrid,
+  .valuesCompactGrid,
+  .marketsCompactGrid,
+  .commitPillars {
+    grid-template-columns: 1fr;
+  }
+
+  .magRow {
+    grid-template-columns: 1fr;
+  }
+
+  .magRowImg {
+    min-height: 180px;
+  }
+
+  .commitImg,
+  .marketsHeroImg {
+    min-height: 280px;
+  }
+}

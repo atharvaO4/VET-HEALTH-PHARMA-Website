@@ -191,3 +191,30 @@
 - Full integration: Backend API serves 3 products, Frontend displays them on homepage and catalog page
 
 **Next:** Authentication for admin endpoints, admin panel API integration, real product data
+
+## 2026-12-18 — Corporate Website Blueprint Implementation (Frontend)
+
+**Done:**
+- Applied finalized VetHealth Pharma palette (`#C5DDA5`, `#829B59`, `#F5F8EB`, `#536C3B`, `#DCE9C9`, `#35462C`) in `globals.css` with backward-compatible semantic aliases
+- Updated root metadata, OpenGraph/Twitter metadata, `viewport.themeColor`, `sitemap.ts`, `robots.ts`, and custom `not-found.tsx`
+- Upgraded global header with announcement bar, logo badge/wordmark, full navigation with accessible `Our Expertise` dropdown, product search link, `Enquire` CTA, and collapsible mobile menu
+- Added shared `Breadcrumbs` component and corporate `page-shell.module.css`
+- Upgraded footer with full company, expertise, legal, and contact sections
+- Expanded homepage with hero (approved headline & CTAs), introduction, animal healthcare categories, featured products (with detail links), about preview, expertise pillars, why VetHealth (6 core values), markets, partnerships banner, news preview, and contact CTA
+- Upgraded `/about`, `/products` (category chips, search, species/type filters, catalogue request panel, graceful fallback when API is down), `/products/[slug]` (full specification structure, related products, product info sheet & distributor links), and `/contact` (official contact placeholders, map note, enquiry type/subject/company/phone fields, redirect to `/thank-you`)
+- Added `/expertise` (+ `/manufacturing`, `/quality-assurance`, `/research-development`), `/markets`, `/partnerships` (9-field partnership enquiry form), `/news` (search + category filter) + `/news/[slug]`, `/privacy-policy`, `/terms`, `/disclaimer`, and `/thank-you`
+- Preserved strict honesty policy: no invented facilities, certifications, leadership profiles, medical dosages, or geographical coverage claims
+
+**Next:** Replace placeholders with approved brand/product assets, connect contact & partnership forms to backend endpoints, and implement authentication before exposing admin CRUD endpoints.
+
+## 2026-12-18 — Alternative Editorial UI & Supabase Connection Setup
+
+**Done:**
+- Copied approved logo (`vethealth-primary-logo.png`) and 9 illustrative veterinary photographs from `VetHealth-Pharma-Alternative-UI (1)/assets/` into `frontend/public/assets/`
+- Updated `layout.tsx` and `globals.css` to `Playfair Display` + `Inter` with crisp white canvas, `#F5F8EB` cream bands, `#35462C` dark green, `#536C3B` deep olive, `#829B59` olive, `#C5DDA5` pistachio, and `#DCE9C9` light green
+- Rebuilt `SiteHeader` (topbar + sticky white header with approved logo, full dropdown navigation, search icon, Enquiry button) and `FooterSection` (`#26351f`, 5-column layout, approved logo on white pill)
+- Rebuilt `HeroSection` as a 4-slide split-image editorial carousel with subtle Ken Burns zoom, arrows, dots, and play/pause toggle
+- Updated homepage sections (`CategoriesSection`, `CommitmentSection`, `FeatureStripSection`, `ExpertiseSection`, `MarketsSection`, `PartnershipsBanner`, `NewsPreviewSection`) and inner pages (`/about`, `/expertise`, `/markets`, `/partnerships`) with matched local photography and asymmetric rounded framing
+- Added `Settings.normalized_database_url` in `backend/app/core/config.py` (converts `postgresql://` → `postgresql+psycopg://` and enables `sslmode=require` for Supabase), wired it into `session.py` and `alembic/env.py`, updated `backend/.env.example`, and created `backend/.env` with the Supabase URL template (`[YOUR-DATABASE-PASSWORD]` placeholder left for user entry)
+
+**Next:** Replace `[YOUR-DATABASE-PASSWORD]` in `backend/.env`, run Alembic migrations & seed script against Supabase, and replace illustrative imagery/copy with final approved assets.

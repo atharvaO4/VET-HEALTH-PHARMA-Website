@@ -16,8 +16,8 @@ from app.db.base import Base
 # This is the Alembic Config object
 config = context.config
 
-# Override sqlalchemy.url from our settings
-config.set_main_option("sqlalchemy.url", settings.DATABASE_URL)
+# Override sqlalchemy.url from our normalized settings (escape % for configparser)
+config.set_main_option("sqlalchemy.url", settings.normalized_database_url.replace("%", "%%"))
 
 # Interpret the config file for Python logging
 if config.config_file_name is not None:

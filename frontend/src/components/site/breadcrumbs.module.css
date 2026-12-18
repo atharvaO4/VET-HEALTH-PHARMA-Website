@@ -1,0 +1,40 @@
+.breadcrumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0 0 1.35rem;
+  padding: 0;
+  list-style: none;
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
+  color: var(--color-ink-muted);
+}
+
+.breadcrumbs li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.breadcrumbs a {
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 180ms ease;
+}
+
+.breadcrumbs a:hover,
+.breadcrumbs a:focus-visible {
+  color: var(--color-dark-green);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.breadcrumbs span[aria-current="page"] {
+  color: var(--color-dark-green);
+  font-weight: 600;
+}
+
+.separator {
+  opacity: 0.55;
+}

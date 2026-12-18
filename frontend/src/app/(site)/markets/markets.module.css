@@ -1,0 +1,361 @@
+.page {
+  min-height: 75vh;
+  padding-bottom: 5rem;
+  background: #ffffff;
+  color: var(--color-dark-green);
+}
+
+/* Full-Bleed Visual Banner */
+.banner {
+  position: relative;
+  display: flex;
+  min-height: clamp(320px, 44svh, 440px);
+  overflow: hidden;
+  align-items: stretch;
+  background: var(--color-dark-green);
+  color: #ffffff;
+}
+
+.bannerMedia {
+  position: absolute;
+  inset: 0;
+}
+
+.bannerScrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(100deg, rgb(20 30 16 / 88%) 0%, rgb(35 48 28 / 65%) 55%, rgb(20 30 16 / 38%) 100%),
+    linear-gradient(180deg, rgb(20 30 16 / 28%) 0%, transparent 40%, rgb(20 30 16 / 82%) 100%);
+}
+
+.bannerInner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  width: min(1680px, 97%);
+  flex-direction: column;
+  justify-content: space-between;
+  margin: 0 auto;
+  padding: 2rem 0 clamp(2.25rem, 4vw, 3.25rem);
+}
+
+.bannerInner :global(nav[aria-label="Breadcrumb"] li),
+.bannerInner :global(nav[aria-label="Breadcrumb"] a),
+.bannerInner :global(nav[aria-label="Breadcrumb"] span[aria-current="page"]) {
+  color: #dce5d1;
+}
+
+.bannerCopy {
+  max-width: 740px;
+  margin: auto 0;
+  animation: fadeSlide 0.6s var(--ease-editorial);
+}
+
+.eyebrowLight {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-pistachio);
+}
+
+.eyebrowLight::before {
+  content: "";
+  width: 24px;
+  height: 1px;
+  background: var(--color-pistachio);
+}
+
+.bannerCopy h1 {
+  margin: 0 0 12px;
+  color: #ffffff;
+  font-size: clamp(34px, 4.4vw, 54px);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+
+.bannerCopy p {
+  max-width: 580px;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.65;
+  color: #e4edd9;
+}
+
+.ctaRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.btnLight,
+.btnGlass {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 11px 20px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 180ms ease, background-color 180ms ease, color 180ms ease;
+}
+
+.btnLight {
+  background: var(--color-pistachio);
+  color: var(--color-dark-green);
+}
+
+.btnLight:hover {
+  background: #ffffff;
+  transform: translateY(-2px);
+}
+
+.btnGlass {
+  border: 1.5px solid rgb(255 255 255 / 55%);
+  background: rgb(255 255 255 / 12%);
+  backdrop-filter: blur(10px);
+  color: #ffffff;
+}
+
+.btnGlass:hover {
+  background: #ffffff;
+  color: var(--color-dark-green);
+  transform: translateY(-2px);
+}
+
+@keyframes fadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Main Content */
+.inner {
+  width: min(1680px, 97%);
+  margin: 0 auto;
+  padding-top: 2.75rem;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-deep-olive);
+}
+
+.eyebrow::before {
+  content: "";
+  width: 24px;
+  height: 1px;
+  background: var(--color-olive-brand);
+}
+
+.sectionHead {
+  margin-bottom: 24px;
+}
+
+.sectionHead h2 {
+  margin: 0;
+  font-size: clamp(28px, 3vw, 40px);
+  font-weight: 500;
+}
+
+/* Interactive Segment Explorer */
+.explorer {
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  align-items: start;
+  gap: clamp(24px, 4vw, 48px);
+}
+
+.segmentList {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--color-line);
+}
+
+.segmentBtn {
+  display: grid;
+  width: 100%;
+  grid-template-columns: 44px 1fr auto;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+  border: 0;
+  border-bottom: 1px solid var(--color-line);
+  border-left: 3px solid transparent;
+  background: transparent;
+  color: var(--color-dark-green);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 180ms ease, border-left-color 180ms ease, padding-left 180ms ease;
+}
+
+.segmentBtnActive {
+  border-left-color: var(--color-dark-green);
+  background: var(--color-light-green);
+  padding-left: 22px;
+}
+
+.segmentNum {
+  font-family: var(--font-playfair), Georgia, serif;
+  font-size: 20px;
+  color: var(--color-olive-brand);
+}
+
+.segmentBtnActive .segmentNum {
+  color: var(--color-dark-green);
+}
+
+.segmentText strong {
+  display: block;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.segmentText span {
+  font-size: 12px;
+  color: var(--color-ink-muted);
+}
+
+.segmentArrow {
+  opacity: 0.65;
+}
+
+.stageCard {
+  position: sticky;
+  top: 104px;
+  overflow: hidden;
+  border: 1px solid var(--color-line);
+  border-radius: 20px;
+  background: #ffffff;
+  box-shadow: 0 18px 42px var(--color-forest-shadow);
+  animation: fadeSlide 0.35s var(--ease-editorial);
+}
+
+.stageMedia {
+  position: relative;
+  height: 290px;
+  overflow: hidden;
+  background: var(--color-light-green);
+}
+
+.stageBody {
+  padding: 24px;
+}
+
+.pillTag {
+  display: inline-flex;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--color-light-green);
+  color: var(--color-deep-olive);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.stageBody h3 {
+  margin: 10px 0 8px;
+  font-size: 26px;
+}
+
+.stageBody p {
+  margin: 0 0 18px;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--color-ink-muted);
+}
+
+.stageLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-dark-green);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Regional & Distribution Strip */
+.presenceGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 56px;
+}
+
+.presenceCard {
+  padding: 24px;
+  border: 1px solid var(--color-line);
+  border-radius: 18px;
+  background: #ffffff;
+}
+
+.presenceIcon {
+  display: inline-grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  margin-bottom: 12px;
+  border-radius: 12px;
+  background: var(--color-light-green);
+  color: var(--color-dark-green);
+}
+
+.presenceCard h3 {
+  margin: 0 0 8px;
+  font-size: 20px;
+}
+
+.presenceCard p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--color-ink-muted);
+}
+
+.notice {
+  margin-top: 24px;
+  padding: 16px 20px;
+  border-left: 4px solid var(--color-olive-brand);
+  border-radius: 12px;
+  background: var(--color-light-green);
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+
+@media (max-width: 960px) {
+  .explorer {
+    grid-template-columns: 1fr;
+  }
+
+  .stageCard {
+    position: static;
+  }
+
+  .presenceGrid {
+    grid-template-columns: 1fr;
+  }
+}

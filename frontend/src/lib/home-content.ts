@@ -19,3 +19,15 @@ export function getHomepageProductContent() {
 export function getHomepageAboutContent() {
   return brandContent.about;
 }
+
+export function getAnnouncementContent() {
+  return brandContent.announcement;
+}
+
+export function getContactDetails() {
+  return brandContent.contact;
+}
+
+export function getIntroductionContent() {
+  return brandContent.introduction;
+}

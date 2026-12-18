@@ -10,7 +10,7 @@ class Settings(BaseSettings):
         extra="ignore",
     )
 
-    # Database
+    # Database (supports both postgresql:// and postgresql+psycopg:// URLs)
     DATABASE_URL: str = "postgresql+psycopg://vethealth:vethealth@127.0.0.1:5432/vethealth"
 
     # CORS - comma-separated string, parsed to list
@@ -18,6 +18,21 @@ class Settings(BaseSettings):
 
     # Environment
     ENVIRONMENT: str = "development"
+
+    @property
+    def normalized_database_url(self) -> str:
+        """Normalize Postgres URLs for SQLAlchemy + psycopg 3 and enable SSL for Supabase."""
+        url = self.DATABASE_URL.strip()
+        if url.startswith("postgres://"):
+            url = "postgresql+psycopg://" + url[len("postgres://") :]
+        elif url.startswith("postgresql://"):
+            url = "postgresql+psycopg://" + url[len("postgresql://") :]
+
+        is_supabase = ".supabase.co" in url or ".pooler.supabase.com" in url
+        if is_supabase and "sslmode=" not in url:
+            separator = "&" if "?" in url else "?"
+            url = f"{url}{separator}sslmode=require"
+        return url
 
     @property
     def cors_origins_list(self) -> list[str]:

@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import { Reveal } from "@/components/motion/reveal";
 import { getHomepageAboutContent } from "@/lib/home-content";
 import styles from "./about-section.module.css";
@@ -20,6 +22,10 @@ export function AboutSection() {
               <p>{paragraph}</p>
             </Reveal>
           ))}
+          <Link href={content.ctaHref} className={styles.cta}>
+            <span>{content.ctaLabel}</span>
+            <ArrowUpRight aria-hidden="true" size={16} />
+          </Link>
         </div>
       </div>
     </section>
