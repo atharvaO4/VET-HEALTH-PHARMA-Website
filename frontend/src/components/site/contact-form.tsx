@@ -121,7 +121,7 @@ export function ContactForm({ defaultProduct = "" }: ContactFormProps) {
               <div className={styles.mapShape}>
                 <iframe
                   title="VetHealth Pharma Location Map"
-                  src="https://maps.google.com/maps?q=India&t=&z=5&ie=UTF8&iwloc=&output=embed"
+                  src="https://maps.google.com/maps?q=Atria+Business+Centre,+Phaltan+Road,+Kasba,+Baramati,+Pune+413102&t=&z=15&ie=UTF8&iwloc=&output=embed"
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
                   allowFullScreen
@@ -134,11 +134,11 @@ export function ContactForm({ defaultProduct = "" }: ContactFormProps) {
                     <Navigation size={11} aria-hidden="true" />
                     <span>Our Location</span>
                   </span>
-                  <strong>VetHealth Pharma</strong>
+                  <strong>VetHealth Pharma Pvt Ltd</strong>
                   <p>{contact.address}</p>
                 </div>
                 <a
-                  href="https://maps.google.com/?q=India"
+                  href="https://maps.google.com/?q=Atria+Business+Centre,+Phaltan+Road,+Kasba,+Baramati,+Pune+413102"
                   target="_blank"
                   rel="noopener noreferrer"
                   className={styles.mapOpenBtn}

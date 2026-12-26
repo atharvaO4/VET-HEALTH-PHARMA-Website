@@ -218,3 +218,31 @@
 - Added `Settings.normalized_database_url` in `backend/app/core/config.py` (converts `postgresql://` → `postgresql+psycopg://` and enables `sslmode=require` for Supabase), wired it into `session.py` and `alembic/env.py`, updated `backend/.env.example`, and created `backend/.env` with the Supabase URL template (`[YOUR-DATABASE-PASSWORD]` placeholder left for user entry)
 
 **Next:** Replace `[YOUR-DATABASE-PASSWORD]` in `backend/.env`, run Alembic migrations & seed script against Supabase, and replace illustrative imagery/copy with final approved assets.
+
+## 2026-12-23 — Homepage Section Removal
+
+**Done:**
+- Removed the “Our Expertise” and “Our Markets” sections from the homepage route.
+- Removed their unused homepage section exports and section-specific imports.
+- Kept the standalone `/expertise` and `/markets` pages and navigation links unchanged.
+
+**Files touched:**
+- `frontend/src/app/(site)/page.tsx`
+- `frontend/src/components/site/sections/home-sections.tsx`
+- `docs/DECISIONS.md`
+- `docs/PROGRESS.md`
+
+**Next:** Run frontend lint/build checks and verify the homepage no longer renders either section.
+
+## 2026-12-26 — Registered Office Address Update
+
+**Done:**
+- Replaced the office address and location placeholders in `frontend/src/content/site.ts` with the Baramati, Pune address for VetHealth Pharma Pvt Ltd.
+- Updated the Contact page Google Maps embed and Directions link in `frontend/src/components/site/contact-form.tsx` to target the new Baramati address.
+
+**Files touched:**
+- `frontend/src/content/site.ts`
+- `frontend/src/components/site/contact-form.tsx`
+- `docs/PROGRESS.md`
+
+**Next:** Update remaining contact placeholders (phone, email, business hours) when confirmed.

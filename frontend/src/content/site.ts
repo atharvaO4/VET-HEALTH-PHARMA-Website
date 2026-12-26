@@ -15,10 +15,12 @@ export const brandContent = {
   contact: {
     email: "hello@example.com",
     phone: "[Official Phone Number]",
-    address: "[Registered Office Address, City, State, Country]",
+    address:
+      "VetHealth Pharma Pvt Ltd, Shop No. 5, Atria Business Centre, Survey No. 38/2, Near Hotel Neelam Palace, Phaltan Road, Kasba, Baramati, Tal: Baramati, Dist: Pune - 413102",
     hours: "[Business Days & Hours]",
     whatsappHref: "",
-    mapNote: "Google Maps embed will be added once the official office address is confirmed.",
+    mapNote:
+      "Shop No. 5, Atria Business Centre, Survey No. 38/2, Phaltan Road, Kasba, Baramati, Dist: Pune - 413102.",
   },
   nav: [
     { label: "Home", href: "/" },
@@ -59,7 +61,7 @@ export const brandContent = {
     secondaryCta: { label: "Discover VetHealth", href: "/about" },
     details: [
       { label: "Focus", value: "Veterinary Healthcare Solutions" },
-      { label: "Location", value: "[City, Country]" },
+      { label: "Location", value: "Baramati, Pune, India" },
     ],
     imageLabels: [
       { label: "Livestock Care", accessibilityLabel: "Illustrative visual placeholder for livestock care" },
