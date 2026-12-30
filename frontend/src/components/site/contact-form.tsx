@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import { useRouter, useSearchParams } from "next/navigation";
-import { ArrowUpRight, Clock, Mail, MapPin, Navigation, Phone } from "lucide-react";
+import { ArrowUpRight, Clock, Mail, Navigation, Phone } from "lucide-react";
 import { Breadcrumbs } from "@/components/site/breadcrumbs";
 import {
   FacebookIcon,
@@ -100,16 +100,6 @@ export function ContactForm({ defaultProduct = "" }: ContactFormProps) {
       <div className={styles.inner}>
         {/* 2. Quick Contact Strip */}
         <section className={styles.quickStrip} aria-label="Official contact channels">
-          <div className={styles.quickCard}>
-            <span className={styles.quickIcon} aria-hidden="true">
-              <MapPin size={18} />
-            </span>
-            <div>
-              <strong>Visit Us</strong>
-              <span>{contact.address}</span>
-            </div>
-          </div>
-
           <div className={styles.quickCard}>
             <span className={styles.quickIcon} aria-hidden="true">
               <Mail size={18} />

@@ -51,10 +51,10 @@ export async function ProductsSection() {
             <h2 className={styles.title} id="products-title">
               {content.heading}
             </h2>
+            <p className={styles.headerDesc}>
+              Explore our veterinary healthcare portfolio. Product specifications, composition, and packaging reflect approved documentation only.
+            </p>
           </div>
-          <p className={styles.headerDesc}>
-            Explore our veterinary healthcare portfolio. Product specifications, composition, and packaging reflect approved documentation only.
-          </p>
           <Link className={styles.allProducts} href={content.allProductsHref}>
             <span>{content.allProductsLabel}</span>
             <ArrowRight aria-hidden="true" size={15} />

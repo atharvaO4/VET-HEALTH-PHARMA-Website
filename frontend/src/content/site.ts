@@ -26,27 +26,7 @@ export const brandContent = {
     { label: "Home", href: "/" },
     { label: "About Us", href: "/about" },
     { label: "Products", href: "/products" },
-    {
-      label: "Our Expertise",
-      href: "/expertise",
-      children: [
-        {
-          label: "Manufacturing & Operations",
-          href: "/expertise/manufacturing",
-          description: "Operating model, production workflows, packaging, and supply chain.",
-        },
-        {
-          label: "Quality Assurance",
-          href: "/expertise/quality-assurance",
-          description: "Quality philosophy, testing procedures, traceability, and compliance.",
-        },
-        {
-          label: "Research & Development",
-          href: "/expertise/research-development",
-          description: "Formulation approach, scientific evaluation, and future priorities.",
-        },
-      ],
-    },
+    { label: "Our Expertise", href: "/expertise" },
     { label: "Our Markets", href: "/markets" },
     { label: "Partnerships", href: "/partnerships" },
   ] as NavItem[],

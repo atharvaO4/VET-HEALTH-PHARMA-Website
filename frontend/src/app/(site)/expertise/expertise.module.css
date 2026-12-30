@@ -25,8 +25,8 @@
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(100deg, rgb(20 30 16 / 88%) 0%, rgb(35 48 28 / 65%) 55%, rgb(20 30 16 / 38%) 100%),
-    linear-gradient(180deg, rgb(20 30 16 / 28%) 0%, transparent 40%, rgb(20 30 16 / 82%) 100%);
+    linear-gradient(100deg, rgb(20 30 16 / 68%) 0%, rgb(35 48 28 / 38%) 55%, rgb(20 30 16 / 14%) 100%),
+    linear-gradient(180deg, rgb(20 30 16 / 18%) 0%, transparent 40%, rgb(20 30 16 / 58%) 100%);
 }
 
 .bannerInner {
@@ -195,9 +195,9 @@
 
 .pillarMedia {
   position: relative;
-  height: 220px;
+  height: 185px;
   overflow: hidden;
-  background: var(--color-light-green);
+  background: #f3f4f6;
 }
 
 .pillarCard:hover .pillarMedia img {
@@ -236,7 +236,7 @@
   display: flex;
   flex: 1;
   flex-direction: column;
-  padding: 12px 22px 22px;
+  padding: 16px 18px 18px;
 }
 
 .cardTag {
@@ -249,14 +249,14 @@
 
 .pillarBody h2 {
   margin: 6px 0 8px;
-  font-size: 22px;
+  font-size: 18px;
   line-height: 1.25;
 }
 
 .pillarBody p {
-  margin: 0 0 14px;
-  font-size: 13px;
-  line-height: 1.6;
+  margin: 0 0 12px;
+  font-size: 12.5px;
+  line-height: 1.5;
   color: var(--color-ink-muted);
 }
 
@@ -264,15 +264,15 @@
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  margin-bottom: 16px;
+  margin-bottom: 14px;
 }
 
 .pillarTags span {
   padding: 4px 10px;
-  border: 1px solid var(--color-line);
+  border: 1px solid #e2e4e8;
   border-radius: 999px;
-  background: var(--color-light-green);
-  color: var(--color-dark-green);
+  background: #f3f4f6;
+  color: #374151;
   font-size: 11px;
   font-weight: 600;
 }

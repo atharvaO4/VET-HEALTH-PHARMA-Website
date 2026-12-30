@@ -35,11 +35,11 @@ export function CategoriesSection() {
                         <h2 id="categories-title">
                             Healthcare for Every Animal
                         </h2>
+                        <p className={styles.splitDesc}>
+                            Explore the proposed product categories for livestock,
+                            poultry, small ruminants, and companion animals.
+                        </p>
                     </div>
-                    <p className={styles.splitDesc}>
-                        Explore the proposed product categories for livestock,
-                        poultry, small ruminants, and companion animals.
-                    </p>
                     <Link className={styles.btnOutline} href="/products">
                         <span>View All Products</span>
                         <ArrowRight size={15} />

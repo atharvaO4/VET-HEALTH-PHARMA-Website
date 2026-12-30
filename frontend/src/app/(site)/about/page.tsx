@@ -6,7 +6,6 @@ import {
   IndustriesShowcase,
   VisionMissionToggle,
 } from "@/components/site/about-interactive";
-import { companyVisionMission } from "@/content/corporate";
 import { publicPageCopy } from "@/content/public-pages";
 import styles from "./about.module.css";
 
@@ -103,17 +102,6 @@ export default function AboutPage() {
           <IndustriesShowcase />
         </section>
 
-        {/* 5. Concise Footer Notes */}
-        <section className={styles.notesBand} aria-label="Additional corporate notes">
-          <div>
-            <strong>Leadership &amp; Management</strong>
-            <p>{companyVisionMission.leadershipNote}</p>
-          </div>
-          <div>
-            <strong>Company Milestones</strong>
-            <p>{companyVisionMission.milestonesNote}</p>
-          </div>
-        </section>
       </div>
     </main>
   );

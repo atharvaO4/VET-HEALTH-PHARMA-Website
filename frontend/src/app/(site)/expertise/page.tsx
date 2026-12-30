@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Factory, FlaskConical, ShieldCheck } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { Breadcrumbs } from "@/components/site/breadcrumbs";
 import { expertisePillars } from "@/content/corporate";
 import styles from "./expertise.module.css";
@@ -11,8 +11,6 @@ export const metadata: Metadata = {
   description:
     "Overview of VetHealth Pharma’s approach to manufacturing, operations, quality assurance, and R&D.",
 };
-
-const pillarIcons = [Factory, ShieldCheck, FlaskConical];
 
 export default function ExpertisePage() {
   return (
@@ -46,39 +44,33 @@ export default function ExpertisePage() {
 
       <div className={styles.inner}>
         <div className={styles.pillarGrid}>
-          {expertisePillars.map((pillar, idx) => {
-            const Icon = pillarIcons[idx] ?? ShieldCheck;
-            return (
-              <Link key={pillar.slug} href={pillar.href} className={styles.pillarCard}>
-                <div className={styles.pillarMedia}>
-                  <Image
-                    src={pillar.imageSrc}
-                    alt={pillar.imageAlt}
-                    fill
-                    sizes="(max-width: 960px) 100vw, 33vw"
-                    className="vet-photo-crop"
-                  />
-                  <span className={styles.pillarNum}>0{idx + 1}</span>
+          {expertisePillars.map((pillar, idx) => (
+            <Link key={pillar.slug} href={pillar.href} className={styles.pillarCard}>
+              <div className={styles.pillarMedia}>
+                <Image
+                  src={pillar.imageSrc}
+                  alt={pillar.imageAlt}
+                  fill
+                  sizes="(max-width: 960px) 100vw, 33vw"
+                  className="vet-photo-crop"
+                />
+                <span className={styles.pillarNum}>0{idx + 1}</span>
+              </div>
+              <div className={styles.pillarBody}>
+                <span className={styles.cardTag}>{pillar.eyebrow}</span>
+                <h2>{pillar.title}</h2>
+                <p>{pillar.summary}</p>
+                <div className={styles.pillarTags}>
+                  {pillar.sections.slice(0, 3).map((sec) => (
+                    <span key={sec.heading}>{sec.heading}</span>
+                  ))}
                 </div>
-                <span className={styles.pillarBadge} aria-hidden="true">
-                  <Icon size={18} />
+                <span className={styles.linkText}>
+                  Explore {pillar.eyebrow} <ArrowUpRight aria-hidden="true" size={14} />
                 </span>
-                <div className={styles.pillarBody}>
-                  <span className={styles.cardTag}>{pillar.eyebrow}</span>
-                  <h2>{pillar.title}</h2>
-                  <p>{pillar.summary}</p>
-                  <div className={styles.pillarTags}>
-                    {pillar.sections.slice(0, 3).map((sec) => (
-                      <span key={sec.heading}>{sec.heading}</span>
-                    ))}
-                  </div>
-                  <span className={styles.linkText}>
-                    Explore {pillar.eyebrow} <ArrowUpRight aria-hidden="true" size={14} />
-                  </span>
-                </div>
-              </Link>
-            );
-          })}
+              </div>
+            </Link>
+          ))}
         </div>
 
         <div className={styles.notice}>
