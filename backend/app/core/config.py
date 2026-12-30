@@ -19,6 +19,21 @@ class Settings(BaseSettings):
     # Environment
     ENVIRONMENT: str = "development"
 
+    # Admin authentication
+    ADMIN_USERNAME: str = "vethealth_admin"
+    ADMIN_PASSWORD: str = "vethealth@123"
+    AUTH_SECRET_KEY: str = "change-me-in-production-vethealth-secret-key"
+    AUTH_TOKEN_TTL_SECONDS: int = 86400
+
+    # Enquiry email notifications (temporary email; override in .env after hosting)
+    ENQUIRY_NOTIFICATION_EMAIL: str = "vethealthpharma12@gmail.com"
+    SMTP_HOST: str = ""
+    SMTP_PORT: int = 587
+    SMTP_USER: str = ""
+    SMTP_PASSWORD: str = ""
+    SMTP_FROM_EMAIL: str = ""
+    SMTP_USE_TLS: bool = True
+
     @property
     def normalized_database_url(self) -> str:
         """Normalize Postgres URLs for SQLAlchemy + psycopg 3 and enable SSL for Supabase."""

@@ -1,7 +1,7 @@
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy.orm import Session
 
-from app.api.deps import get_db_session
+from app.api.deps import get_db_session, require_admin
 from app.schemas.product import ProductCreate, ProductListResponse, ProductResponse, ProductUpdate
 from app.services.product import (
     create_product,
@@ -53,7 +53,11 @@ def get_product_by_id(product_id: str, db: Session = Depends(get_db_session)):
     summary="Create product",
     description="Creates a new product. Admin only (auth required).",
 )
-def create_product_endpoint(product_in: ProductCreate, db: Session = Depends(get_db_session)):
+def create_product_endpoint(
+    product_in: ProductCreate,
+    db: Session = Depends(get_db_session),
+    _admin: str = Depends(require_admin),
+):
     product = create_product(db, product_in)
     return ProductResponse.model_validate(product)
 
@@ -65,7 +69,10 @@ def create_product_endpoint(product_in: ProductCreate, db: Session = Depends(get
     description="Updates a product by ID. Admin only (auth required).",
 )
 def update_product_endpoint(
-    product_id: str, product_in: ProductUpdate, db: Session = Depends(get_db_session)
+    product_id: str,
+    product_in: ProductUpdate,
+    db: Session = Depends(get_db_session),
+    _admin: str = Depends(require_admin),
 ):
     product = update_product(db, product_id, product_in)
     if not product:
@@ -79,7 +86,11 @@ def update_product_endpoint(
     summary="Delete product",
     description="Deletes a product by ID. Admin only (auth required).",
 )
-def delete_product_endpoint(product_id: str, db: Session = Depends(get_db_session)):
+def delete_product_endpoint(
+    product_id: str,
+    db: Session = Depends(get_db_session),
+    _admin: str = Depends(require_admin),
+):
     success = delete_product(db, product_id)
     if not success:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Product not found")

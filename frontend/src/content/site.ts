@@ -13,7 +13,7 @@ export const brandContent = {
     ctaHref: "/contact",
   },
   contact: {
-    email: "hello@example.com",
+    email: "vethealthpharma12@gmail.com",
     phone: "[Official Phone Number]",
     address:
       "VetHealth Pharma Pvt Ltd, Shop No. 5, Atria Business Centre, Survey No. 38/2, Near Hotel Neelam Palace, Phaltan Road, Kasba, Baramati, Tal: Baramati, Dist: Pune - 413102",
@@ -49,7 +49,6 @@ export const brandContent = {
     },
     { label: "Our Markets", href: "/markets" },
     { label: "Partnerships", href: "/partnerships" },
-    { label: "Contact Us", href: "/contact" },
   ] as NavItem[],
   hero: {
     eyebrow: "Veterinary Healthcare",
@@ -124,7 +123,7 @@ export const brandContent = {
   },
   footer: {
     heading: "Let’s build meaningful animal health partnerships.",
-    email: "hello@example.com",
+    email: "vethealthpharma12@gmail.com",
     companyLinks: [
       { label: "Home", href: "/" },
       { label: "About Us", href: "/about" },

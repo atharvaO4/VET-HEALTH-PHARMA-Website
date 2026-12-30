@@ -2,6 +2,14 @@ from unittest.mock import MagicMock
 
 from fastapi.testclient import TestClient
 
+from app.core.config import settings
+from app.core.security import create_access_token
+
+
+def _auth_headers() -> dict[str, str]:
+    token = create_access_token(settings.ADMIN_USERNAME)
+    return {"Authorization": f"Bearer {token}"}
+
 
 def test_list_products_success(client: TestClient, mock_db_session: MagicMock):
     """Test listing products returns 200 with product data."""
@@ -64,6 +72,23 @@ def test_get_product_not_found(client: TestClient, mock_db_session: MagicMock):
     assert response.json() == {"detail": "Product not found"}
 
 
+def test_create_product_requires_auth(client: TestClient):
+    """Test creating a product without a token returns 401."""
+    response = client.post(
+        "/api/v1/products",
+        json={
+            "name": "New Product",
+            "category": "New Category",
+            "description": "New description",
+            "composition": "New composition",
+            "target_species": "New species",
+            "pack_size": "New pack",
+            "image_src": "/assets/new.png",
+        },
+    )
+    assert response.status_code == 401
+
+
 def test_create_product_success(client: TestClient, mock_db_session: MagicMock):
     """Test creating a product returns 201."""
     mock_product = MagicMock()
@@ -96,6 +121,7 @@ def test_create_product_success(client: TestClient, mock_db_session: MagicMock):
 
     response = client.post(
         "/api/v1/products",
+        headers=_auth_headers(),
         json={
             "name": "New Product",
             "category": "New Category",
@@ -131,6 +157,7 @@ def test_update_product_success(client: TestClient, mock_db_session: MagicMock):
 
     response = client.patch(
         "/api/v1/products/aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaa1",
+        headers=_auth_headers(),
         json={"name": "Updated Product"},
     )
 
@@ -149,7 +176,10 @@ def test_delete_product_success(client: TestClient, mock_db_session: MagicMock):
     mock_db_session.delete.return_value = None
     mock_db_session.commit.return_value = None
 
-    response = client.delete("/api/v1/products/aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaa1")
+    response = client.delete(
+        "/api/v1/products/aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaa1",
+        headers=_auth_headers(),
+    )
 
     assert response.status_code == 204
 
@@ -158,7 +188,10 @@ def test_delete_product_not_found(client: TestClient, mock_db_session: MagicMock
     """Test deleting a non-existent product returns 404."""
     mock_db_session.query.return_value.filter.return_value.first.return_value = None
 
-    response = client.delete("/api/v1/products/nonexistent-id")
+    response = client.delete(
+        "/api/v1/products/nonexistent-id",
+        headers=_auth_headers(),
+    )
 
     assert response.status_code == 404
     assert response.json() == {"detail": "Product not found"}

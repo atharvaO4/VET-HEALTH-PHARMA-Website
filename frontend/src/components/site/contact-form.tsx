@@ -17,6 +17,8 @@ import styles from "./contact-form.module.css";
 
 type ContactFormProps = { defaultProduct?: string };
 
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000";
+
 export function ContactForm({ defaultProduct = "" }: ContactFormProps) {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -24,22 +26,47 @@ export function ContactForm({ defaultProduct = "" }: ContactFormProps) {
   const contact = getContactDetails();
 
   const [status, setStatus] = useState<"idle" | "sending" | "error">("idle");
+  const [errorMessage, setErrorMessage] = useState("");
   const [enquiryType, setEnquiryType] = useState(searchParams.get("type") ?? "General Enquiry");
   const [subject, setSubject] = useState(
     searchParams.get("subject") ?? searchParams.get("product") ?? defaultProduct
   );
 
-  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
     if (!form.reportValidity()) {
+      setErrorMessage("Please check the required fields and try again.");
       setStatus("error");
       return;
     }
+    const formData = new FormData(form);
+    const payload = {
+      name: String(formData.get("name") ?? "").trim(),
+      email: String(formData.get("email") ?? "").trim(),
+      phone: String(formData.get("phone") ?? "").trim(),
+      company: String(formData.get("company") ?? "").trim(),
+      enquiry_type: enquiryType,
+      subject: subject.trim(),
+      message: String(formData.get("message") ?? "").trim(),
+    };
+
     setStatus("sending");
-    window.setTimeout(() => {
+    setErrorMessage("");
+    try {
+      const response = await fetch(`${API_BASE}/api/v1/enquiries`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      if (!response.ok) {
+        throw new Error(`Submission failed (${response.status})`);
+      }
       router.push(`/thank-you?type=${encodeURIComponent(enquiryType)}`);
-    }, 350);
+    } catch {
+      setErrorMessage("Could not submit your enquiry right now. Please try again shortly.");
+      setStatus("error");
+    }
   }
 
   return (
@@ -259,16 +286,16 @@ export function ContactForm({ defaultProduct = "" }: ContactFormProps) {
 
             {status === "error" && (
               <p className={styles.error} role="alert">
-                Please check the required fields and try again.
+                {errorMessage || "Please check the required fields and try again."}
               </p>
             )}
 
             <button type="submit" disabled={status === "sending"}>
-              <span>{status === "sending" ? "Submitting preview…" : "Submit Enquiry"}</span>
+              <span>{status === "sending" ? "Submitting…" : "Submit Enquiry"}</span>
               <ArrowUpRight aria-hidden="true" size={17} />
             </button>
             <p className={styles.privacy}>
-              Preview mode: this form validates fields locally and redirects to the confirmation page without transmitting or storing personal information.
+              Your enquiry will be stored securely and shared with our team so we can respond to you.
             </p>
           </form>
         </section>

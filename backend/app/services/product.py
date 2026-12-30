@@ -1,3 +1,5 @@
+import uuid
+
 from sqlalchemy import func
 from sqlalchemy.orm import Session
 
@@ -10,7 +12,11 @@ def get_products(db: Session, skip: int = 0, limit: int = 100) -> list[Product]:
 
 
 def get_product(db: Session, product_id: str) -> Product | None:
-    return db.query(Product).filter(Product.id == product_id).first()
+    try:
+        parsed_id = uuid.UUID(product_id)
+    except ValueError:
+        return None
+    return db.query(Product).filter(Product.id == parsed_id).first()
 
 
 def get_product_by_name(db: Session, name: str) -> Product | None:

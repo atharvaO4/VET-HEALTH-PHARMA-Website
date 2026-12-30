@@ -245,4 +245,63 @@
 - `frontend/src/components/site/contact-form.tsx`
 - `docs/PROGRESS.md`
 
-**Next:** Update remaining contact placeholders (phone, email, business hours) when confirmed.
+## 2026-12-30 — Header Nav & Admin Default Credentials
+
+**Done:**
+- Removed "Contact Us" from the header navigation in `frontend/src/content/site.ts` since the header already includes the "Enquire" button.
+- Updated `LoginPreview` in `frontend/src/components/admin/admin-shell.tsx` to use a Username/Password form pre-filled with the default credentials (`vethealth_admin` / `vethealth@123`) and client-side credential validation.
+
+**Files touched:**
+- `frontend/src/content/site.ts`
+- `frontend/src/components/admin/admin-shell.tsx`
+- `docs/PROGRESS.md`
+
+## 2026-12-30 — Backend Supabase Environment Setup
+
+**Done:**
+- Created gitignored `backend/.env` configured with the Supabase `DATABASE_URL` template (`[YOUR-DATABASE-PASSWORD]` placeholder) so the user can fill in the password locally.
+- Kept `backend/.env.example` as the tracked environment template per repository guidelines.
+
+**Files touched:**
+- `backend/.env` (local, untracked)
+- `docs/PROGRESS.md`
+
+## 2026-12-30 — Supabase Products, Auth API & Live Admin Panel
+
+**Done:**
+- Verified Supabase connection (`aws-1-eu-west-1.pooler.supabase.com:5432`), ran Alembic migrations, and confirmed all 3 current products are seeded in the `products` table.
+- Added dependency-free HMAC-SHA256 bearer token authentication in `backend/app/core/security.py`, auth schemas in `backend/app/schemas/auth.py`, auth routes (`POST /api/v1/auth/login`, `GET /api/v1/auth/me`) in `backend/app/api/v1/routes/auth.py`, and `require_admin` dependency in `backend/app/api/deps.py`.
+- Protected `POST`, `PATCH`, and `DELETE` endpoints on `/api/v1/products` with `require_admin`.
+- Added `backend/tests/test_auth.py` and updated `backend/tests/test_products.py` for authenticated mutations and 401 checks.
+- Connected `frontend/src/components/admin/admin-shell.tsx` to the real `/api/v1/auth` and `/api/v1/products` APIs and removed demo/preview wording across `admin-shell.tsx`, `admin-product-table.tsx`, `admin-product-editor.tsx`, and `frontend/src/app/admin/page.tsx`.
+
+**Files touched:**
+- `backend/app/core/config.py`, `backend/app/core/security.py`
+- `backend/app/schemas/auth.py`, `backend/app/api/deps.py`
+- `backend/app/api/v1/router.py`, `backend/app/api/v1/routes/__init__.py`, `backend/app/api/v1/routes/auth.py`, `backend/app/api/v1/routes/products.py`
+- `backend/tests/test_auth.py`, `backend/tests/test_products.py`
+- `frontend/src/app/admin/page.tsx`, `frontend/src/components/admin/admin-shell.tsx`, `frontend/src/components/admin/admin-product-table.tsx`, `frontend/src/components/admin/admin-product-editor.tsx`
+- `docs/PROGRESS.md`
+
+## 2026-12-30 — Enquiries API, Email Notification & Admin Display
+
+**Done:**
+- Replaced `hello@example.com` with the temporary notification email `vethealthpharma12@gmail.com` in `frontend/src/content/site.ts`.
+- Added `enquiries` SQLAlchemy model, Pydantic schemas, service layer, Alembic migration (`bcf976c4f946_add_enquiries_table`, applied to Supabase), and API routes (`POST /api/v1/enquiries`, protected `GET /api/v1/enquiries` and `DELETE /api/v1/enquiries/{id}`).
+- Added SMTP email notification helper in `backend/app/core/email.py` targeting `ENQUIRY_NOTIFICATION_EMAIL` (defaults to `vethealthpharma12@gmail.com`); runs in a FastAPI background task and logs cleanly when SMTP credentials are not configured.
+- Wired `frontend/src/components/site/contact-form.tsx` to submit enquiries to `POST /api/v1/enquiries`.
+- Wired `frontend/src/components/admin/admin-shell.tsx` to fetch and display real enquiries with counts and delete actions.
+- Added `backend/tests/test_enquiries.py`.
+
+**Files touched:**
+- `backend/app/core/config.py`, `backend/app/core/email.py`
+- `backend/app/models/enquiry.py`, `backend/app/models/__init__.py`
+- `backend/app/schemas/enquiry.py`, `backend/app/schemas/__init__.py`
+- `backend/app/services/enquiry.py`
+- `backend/app/api/v1/routes/enquiries.py`, `backend/app/api/v1/routes/__init__.py`, `backend/app/api/v1/router.py`
+- `backend/alembic/versions/20261230_1255_bcf976c4f946_add_enquiries_table.py`
+- `backend/tests/test_enquiries.py`
+- `frontend/src/content/site.ts`, `frontend/src/components/site/contact-form.tsx`, `frontend/src/components/admin/admin-shell.tsx`
+- `docs/PROGRESS.md`
+
+**Next:** Configure SMTP credentials (`SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`) in `backend/.env` to enable live email delivery, and replace `ENQUIRY_NOTIFICATION_EMAIL` after hosting.
