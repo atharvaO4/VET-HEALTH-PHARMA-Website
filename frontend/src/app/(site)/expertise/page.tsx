@@ -1,16 +1,18 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Breadcrumbs } from "@/components/site/breadcrumbs";
 import { expertisePillars } from "@/content/corporate";
+import { buildPageMetadata } from "@/lib/seo";
 import styles from "./expertise.module.css";
 
-export const metadata: Metadata = {
+export const metadata = buildPageMetadata({
   title: "Our Expertise",
   description:
     "Overview of VetHealth Pharma’s approach to manufacturing, operations, quality assurance, and R&D.",
-};
+  path: "/expertise",
+  image: "/assets/facility.jpg",
+});
 
 export default function ExpertisePage() {
   return (

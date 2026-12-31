@@ -9,7 +9,6 @@ import styles from "@/app/(site)/markets/markets.module.css";
 
 export function MarketsExplorer() {
   const [selected, setSelected] = useState(0);
-  const current = marketSegments[selected];
 
   return (
     <div className={styles.explorer}>
@@ -37,25 +36,34 @@ export function MarketsExplorer() {
         })}
       </div>
 
-      <div className={styles.stageCard} role="tabpanel" key={current.name}>
-        <div className={styles.stageMedia}>
-          <Image
-            src={current.imageSrc}
-            alt={current.imageAlt}
-            fill
-            sizes="(max-width: 960px) 100vw, 54vw"
-            className="vet-photo-crop"
-          />
-        </div>
-        <div className={styles.stageBody}>
-          <span className={styles.pillTag}>{current.focus}</span>
-          <h3>{current.name}</h3>
-          <p>{current.summary}</p>
-          <Link href="/partnerships" className={styles.stageLink}>
-            <span>Discuss Market Opportunities</span>
-            <ArrowUpRight aria-hidden="true" size={15} />
-          </Link>
-        </div>
+      <div>
+        {marketSegments.map((segment, idx) => (
+          <div
+            key={segment.name}
+            className={styles.stageCard}
+            role="tabpanel"
+            hidden={idx !== selected}
+          >
+            <div className={styles.stageMedia}>
+              <Image
+                src={segment.imageSrc}
+                alt={segment.imageAlt}
+                fill
+                sizes="(max-width: 960px) 100vw, 54vw"
+                className="vet-photo-crop"
+              />
+            </div>
+            <div className={styles.stageBody}>
+              <span className={styles.pillTag}>{segment.focus}</span>
+              <h3>{segment.name}</h3>
+              <p>{segment.summary}</p>
+              <Link href="/partnerships" className={styles.stageLink}>
+                <span>Discuss Market Opportunities</span>
+                <ArrowUpRight aria-hidden="true" size={15} />
+              </Link>
+            </div>
+          </div>
+        ))}
       </div>
     </div>
   );

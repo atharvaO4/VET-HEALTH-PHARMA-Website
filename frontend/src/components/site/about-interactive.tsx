@@ -62,13 +62,13 @@ export function VisionMissionToggle({ paragraphs }: { paragraphs: readonly strin
             </button>
           </div>
 
-          <div className={styles.vmStage} role="tabpanel" key={tab}>
-            <span className={styles.vmStageLabel}>
-              {tab === "vision" ? "Long-Term Direction" : "Daily Purpose"}
-            </span>
-            <p className={styles.vmQuote}>
-              {tab === "vision" ? companyVisionMission.vision : companyVisionMission.mission}
-            </p>
+          <div className={styles.vmStage} role="tabpanel" hidden={tab !== "vision"}>
+            <span className={styles.vmStageLabel}>Long-Term Direction</span>
+            <p className={styles.vmQuote}>{companyVisionMission.vision}</p>
+          </div>
+          <div className={styles.vmStage} role="tabpanel" hidden={tab !== "mission"}>
+            <span className={styles.vmStageLabel}>Daily Purpose</span>
+            <p className={styles.vmQuote}>{companyVisionMission.mission}</p>
           </div>
         </div>
       </div>
@@ -79,7 +79,6 @@ export function VisionMissionToggle({ paragraphs }: { paragraphs: readonly strin
 /* 2. Interactive Industries & Customers Stage */
 export function IndustriesShowcase() {
   const [selected, setSelected] = useState(0);
-  const current = marketSegments[selected];
 
   return (
     <div className={styles.industriesWrap}>
@@ -101,26 +100,33 @@ export function IndustriesShowcase() {
         })}
       </div>
 
-      <div className={styles.industryStage} role="tabpanel" key={current.name}>
-        <div className={styles.industryPhoto}>
-          <Image
-            src={current.imageSrc}
-            alt={current.imageAlt}
-            fill
-            sizes="(max-width: 900px) 100vw, 55vw"
-            className="vet-photo-crop"
-          />
+      {marketSegments.map((seg, idx) => (
+        <div
+          key={seg.name}
+          className={styles.industryStage}
+          role="tabpanel"
+          hidden={idx !== selected}
+        >
+          <div className={styles.industryPhoto}>
+            <Image
+              src={seg.imageSrc}
+              alt={seg.imageAlt}
+              fill
+              sizes="(max-width: 900px) 100vw, 55vw"
+              className="vet-photo-crop"
+            />
+          </div>
+          <div className={styles.industryCopy}>
+            <span className={styles.pillTag}>{seg.focus}</span>
+            <h3>{seg.name}</h3>
+            <p>{seg.summary}</p>
+            <Link href="/markets" className={styles.inlineAction}>
+              <span>Explore Our Markets</span>
+              <ArrowUpRight size={15} aria-hidden="true" />
+            </Link>
+          </div>
         </div>
-        <div className={styles.industryCopy}>
-          <span className={styles.pillTag}>{current.focus}</span>
-          <h3>{current.name}</h3>
-          <p>{current.summary}</p>
-          <Link href="/markets" className={styles.inlineAction}>
-            <span>Explore Our Markets</span>
-            <ArrowUpRight size={15} aria-hidden="true" />
-          </Link>
-        </div>
-      </div>
+      ))}
     </div>
   );
 }

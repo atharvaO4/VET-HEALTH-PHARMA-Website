@@ -1,14 +1,15 @@
-import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/site/breadcrumbs";
 import { legalDrafts } from "@/content/corporate";
+import { buildPageMetadata } from "@/lib/seo";
 import styles from "@/components/site/page-shell.module.css";
 
 const doc = legalDrafts.terms;
 
-export const metadata: Metadata = {
+export const metadata = buildPageMetadata({
   title: doc.title,
   description: "Draft Terms & Conditions for VetHealth Pharma pending legal review.",
-};
+  path: "/terms",
+});
 
 export default function TermsPage() {
   return (

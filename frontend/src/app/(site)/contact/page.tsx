@@ -1,12 +1,14 @@
-import type { Metadata } from "next";
-import { Suspense } from "react";
 import { ContactForm } from "@/components/site/contact-form";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = buildPageMetadata({
   title: "Contact",
-  description: "Contact Vet Health Pharma. Preview the enquiry form; messages are not sent or stored yet.",
-};
+  description:
+    "Contact VetHealth Pharma Pvt Ltd in Baramati, Pune for product, distributor, and general enquiries.",
+  path: "/contact",
+  image: "/assets/facility.jpg",
+});
 
 export default function ContactPage() {
-  return <Suspense fallback={<main id="main-content" aria-busy="true">Preparing the enquiry form…</main>}><ContactForm /></Suspense>;
+  return <ContactForm />;
 }

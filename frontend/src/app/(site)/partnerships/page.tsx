@@ -1,17 +1,19 @@
 import { Suspense } from "react";
-import type { Metadata } from "next";
 import Image from "next/image";
 import { CheckCircle2 } from "lucide-react";
 import { Breadcrumbs } from "@/components/site/breadcrumbs";
 import { PartnershipForm } from "@/components/site/partnership-form";
 import { partnershipBenefits } from "@/content/corporate";
+import { buildPageMetadata } from "@/lib/seo";
 import styles from "./partnerships.module.css";
 
-export const metadata: Metadata = {
+export const metadata = buildPageMetadata({
   title: "Partnerships",
   description:
     "Distributor opportunities, institutional partnerships, and pharmaceutical collaboration enquiries with VetHealth Pharma.",
-};
+  path: "/partnerships",
+  image: "/assets/partnership.jpg",
+});
 
 export default function PartnershipsPage() {
   return (

@@ -1,11 +1,10 @@
-import { Suspense } from "react";
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, FileText } from "lucide-react";
 import { Breadcrumbs } from "@/components/site/breadcrumbs";
 import { publicProducts } from "@/content/public-pages";
+import { buildPageMetadata } from "@/lib/seo";
 import styles from "./product-detail.module.css";
 
 interface Product {
@@ -56,7 +55,7 @@ async function fetchProduct(slug: string): Promise<Product | null> {
 
   try {
     const response = await fetch(`${API_BASE}/api/v1/products/${slug}`, {
-      cache: "no-store",
+      next: { revalidate: 300 },
     });
     if (!response.ok) {
       return null;
@@ -70,34 +69,35 @@ async function fetchProduct(slug: string): Promise<Product | null> {
 export async function generateStaticParams() {
   const fallbackParams = publicProducts.map((product) => ({ slug: product.id }));
   try {
-    const response = await fetch(`${API_BASE}/api/v1/products`, { cache: "no-store" });
+    const response = await fetch(`${API_BASE}/api/v1/products`, {
+      next: { revalidate: 300 },
+    });
     if (!response.ok) return fallbackParams;
     const data = await response.json();
-    const apiParams = data.products.map((product: Product) => ({ slug: product.id }));
+    const apiParams = (data.products ?? []).map((product: Product) => ({ slug: product.id }));
     return [...fallbackParams, ...apiParams];
   } catch {
     return fallbackParams;
   }
 }
 
-export async function generateMetadata({ params }: ProductPageProps): Promise<Metadata> {
+export async function generateMetadata({ params }: ProductPageProps) {
   const { slug } = await params;
   const product = await fetchProduct(slug);
-  return {
-    title: product?.name ?? "Product Details",
-    description: "Veterinary product overview and official documentation enquiry page.",
-  };
+  const title = product?.name ?? "Product Details";
+  const description =
+    product?.description ??
+    "Veterinary product overview and official documentation enquiry page.";
+  return buildPageMetadata({
+    title,
+    description,
+    path: `/products/${slug}`,
+    image: product?.image_src || "/assets/product-visual-01.png",
+    imageAlt: title,
+  });
 }
 
-export default function ProductDetailPage({ params }: ProductPageProps) {
-  return (
-    <Suspense fallback={<main id="main-content" className={styles.page}><div className={styles.inner}>Loading product details…</div></main>}>
-      <ProductDetailContent params={params} />
-    </Suspense>
-  );
-}
-
-async function ProductDetailContent({ params }: ProductPageProps) {
+export default async function ProductDetailPage({ params }: ProductPageProps) {
   const { slug } = await params;
   const product = await fetchProduct(slug);
   if (!product) notFound();

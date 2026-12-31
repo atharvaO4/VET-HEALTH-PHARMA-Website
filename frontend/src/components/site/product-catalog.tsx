@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { Suspense, useEffect, useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { ArrowUpRight, FileDown, Search } from "lucide-react";
 import { Breadcrumbs } from "@/components/site/breadcrumbs";
@@ -41,20 +41,29 @@ const fallbackProducts: Product[] = publicProducts.map((item) => ({
   is_active: true,
 }));
 
-export function ProductCatalog() {
-  const router = useRouter();
+function CategoryParamSync({ onCategory }: { onCategory: (value: string) => void }) {
   const searchParams = useSearchParams();
   const category = searchParams.get("category") || "All categories";
+  useEffect(() => {
+    onCategory(category);
+  }, [category, onCategory]);
+  return null;
+}
 
+export function ProductCatalog({ initialProducts }: { initialProducts?: Product[] }) {
+  const router = useRouter();
+  const initialList = initialProducts && initialProducts.length > 0 ? initialProducts : fallbackProducts;
+  const [category, setCategoryState] = useState("All categories");
   const [query, setQuery] = useState("");
   const [species, setSpecies] = useState("All species");
   const [productType, setProductType] = useState("All types");
-  const [products, setProducts] = useState<Product[]>([]);
-  const [usingFallback, setUsingFallback] = useState(false);
-  const [loading, setLoading] = useState(true);
+  const [products, setProducts] = useState<Product[]>(initialList);
+  const [usingFallback, setUsingFallback] = useState(!initialProducts || initialProducts.length === 0);
+  const [loading, setLoading] = useState(false);
 
   function setCategory(nextCategory: string) {
-    const params = new URLSearchParams(searchParams.toString());
+    setCategoryState(nextCategory);
+    const params = new URLSearchParams(typeof window !== "undefined" ? window.location.search : "");
     if (nextCategory === "All categories") {
       params.delete("category");
     } else {
@@ -65,29 +74,29 @@ export function ProductCatalog() {
   }
 
   useEffect(() => {
+    let active = true;
     async function fetchProducts() {
       try {
-        setLoading(true);
         const response = await fetch(`${API_BASE}/api/v1/products`);
         if (!response.ok) {
           throw new Error("API unavailable");
         }
         const data: ProductsResponse = await response.json();
+        if (!active) return;
         if (data.products.length > 0) {
           setProducts(data.products);
           setUsingFallback(false);
-        } else {
-          setProducts(fallbackProducts);
-          setUsingFallback(true);
         }
       } catch {
-        setProducts(fallbackProducts);
-        setUsingFallback(true);
+        // Keep pre-rendered initial products when API is unavailable.
       } finally {
-        setLoading(false);
+        if (active) setLoading(false);
       }
     }
     fetchProducts();
+    return () => {
+      active = false;
+    };
   }, []);
 
   const categories = useMemo(
@@ -127,6 +136,9 @@ export function ProductCatalog() {
 
   return (
     <main id="main-content" className={styles.page}>
+      <Suspense fallback={null}>
+        <CategoryParamSync onCategory={setCategoryState} />
+      </Suspense>
       {/* Full-Bleed Visual Banner */}
       <section className={styles.banner} aria-labelledby="products-heading">
         <div className={styles.bannerMedia} aria-hidden="true">

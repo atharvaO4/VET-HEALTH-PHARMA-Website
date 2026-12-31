@@ -10,7 +10,6 @@ import styles from "@/app/(site)/expertise/expertise.module.css";
 
 export function ExpertiseDetailView({ pillar }: { pillar: ExpertisePillar }) {
   const [active, setActive] = useState(0);
-  const current = pillar.sections[active];
 
   return (
     <main id="main-content" className={styles.page}>
@@ -81,21 +80,30 @@ export function ExpertiseDetailView({ pillar }: { pillar: ExpertisePillar }) {
             </div>
           </div>
 
-          <div className={styles.explorerStage} role="tabpanel" key={current.heading}>
-            <div className={styles.stagePhoto}>
-              <Image
-                src={pillar.secondaryImageSrc}
-                alt={pillar.imageAlt}
-                fill
-                sizes="(max-width: 960px) 100vw, 48vw"
-                className="vet-photo-crop"
-              />
-            </div>
-            <div className={styles.stageBody}>
-              <span className={styles.cardTag}>{pillar.eyebrow} · 0{active + 1}</span>
-              <h3>{current.heading}</h3>
-              <p>{current.description}</p>
-            </div>
+          <div>
+            {pillar.sections.map((section, idx) => (
+              <div
+                key={section.heading}
+                className={styles.explorerStage}
+                role="tabpanel"
+                hidden={idx !== active}
+              >
+                <div className={styles.stagePhoto}>
+                  <Image
+                    src={pillar.secondaryImageSrc}
+                    alt={pillar.imageAlt}
+                    fill
+                    sizes="(max-width: 960px) 100vw, 48vw"
+                    className="vet-photo-crop"
+                  />
+                </div>
+                <div className={styles.stageBody}>
+                  <span className={styles.cardTag}>{pillar.eyebrow} · 0{idx + 1}</span>
+                  <h3>{section.heading}</h3>
+                  <p>{section.description}</p>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
 

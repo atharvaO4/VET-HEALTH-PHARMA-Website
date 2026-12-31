@@ -1,16 +1,18 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Globe2, MapPin, Truck } from "lucide-react";
 import { Breadcrumbs } from "@/components/site/breadcrumbs";
 import { MarketsExplorer } from "@/components/site/markets-explorer";
+import { buildPageMetadata } from "@/lib/seo";
 import styles from "./markets.module.css";
 
-export const metadata: Metadata = {
+export const metadata = buildPageMetadata({
   title: "Our Markets",
   description:
     "Industries, animal healthcare sectors, and customer segments served by VetHealth Pharma.",
-};
+  path: "/markets",
+  image: "/assets/vet.jpg",
+});
 
 export default function MarketsPage() {
   return (

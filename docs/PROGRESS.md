@@ -304,4 +304,21 @@
 - `frontend/src/content/site.ts`, `frontend/src/components/site/contact-form.tsx`, `frontend/src/components/admin/admin-shell.tsx`
 - `docs/PROGRESS.md`
 
-**Next:** Configure SMTP credentials (`SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`) in `backend/.env` to enable live email delivery, and replace `ENQUIRY_NOTIFICATION_EMAIL` after hosting.
+## 2026-12-30 — Static HTML Pre-rendering & SEO Metadata
+
+**Done:**
+- Added shared `buildPageMetadata` helper and `SITE_URL` in `frontend/src/lib/seo.ts` to emit per-page `title`, `description`, `canonical`, `openGraph` (with image), and `twitter` metadata across all public pages.
+- Added `Organization` JSON-LD structured data in `frontend/src/app/(site)/layout.tsx` using only verified company details (name, Baramati/Pune address, email, logo).
+- Updated `frontend/src/app/sitemap.ts` to include product detail URLs in addition to static routes.
+- Moved `useSearchParams()` into minimal `<Suspense fallback={null}>` sync components in `product-catalog.tsx` and `contact-form.tsx`, and removed unnecessary `<Suspense>` wrappers on `/products`, `/contact`, `/thank-you`, and `/products/[slug]` so full page content and `<h1>` render directly into static HTML.
+- Rendered all tab panels in the DOM with `hidden` toggling in `about-interactive.tsx`, `expertise-detail.tsx`, and `markets-explorer.tsx` so all text is readable without JavaScript while preserving the visual design.
+
+**Files touched:**
+- `frontend/src/lib/seo.ts`
+- `frontend/src/app/layout.tsx`, `frontend/src/app/(site)/layout.tsx`, `frontend/src/app/sitemap.ts`
+- `frontend/src/components/site/product-catalog.tsx`, `frontend/src/components/site/contact-form.tsx`
+- `frontend/src/components/site/about-interactive.tsx`, `frontend/src/components/site/expertise-detail.tsx`, `frontend/src/components/site/markets-explorer.tsx`
+- `frontend/src/app/(site)/about/page.tsx`, `products/page.tsx`, `products/[slug]/page.tsx`, `contact/page.tsx`, `thank-you/page.tsx`, `expertise/page.tsx`, `expertise/*/page.tsx`, `markets/page.tsx`, `partnerships/page.tsx`, `privacy-policy/page.tsx`, `terms/page.tsx`, `disclaimer/page.tsx`
+- `docs/PROGRESS.md`
+
+**Next:** Set `NEXT_PUBLIC_SITE_URL` to the production domain in Vercel so canonical URLs, `sitemap.xml`, `robots.txt`, and structured data point to the live domain.

@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight, Compass, HeartHandshake, ShieldCheck, Sparkles } from "lucide-react";
 import { Breadcrumbs } from "@/components/site/breadcrumbs";
@@ -7,13 +6,16 @@ import {
   VisionMissionToggle,
 } from "@/components/site/about-interactive";
 import { publicPageCopy } from "@/content/public-pages";
+import { buildPageMetadata } from "@/lib/seo";
 import styles from "./about.module.css";
 
-export const metadata: Metadata = {
+export const metadata = buildPageMetadata({
   title: "About Us",
   description:
     "Learn about VetHealth Pharma’s vision, mission, and commitment to responsible animal healthcare.",
-};
+  path: "/about",
+  image: "/assets/facility.jpg",
+});
 
 const trustPillars = [
   { icon: HeartHandshake, label: "Care", sub: "Animal well-being at the centre" },

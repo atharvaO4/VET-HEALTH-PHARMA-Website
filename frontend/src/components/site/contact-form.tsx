@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import Image from "next/image";
 import { useRouter, useSearchParams } from "next/navigation";
 import { ArrowUpRight, Clock, Mail, Navigation, Phone } from "lucide-react";
@@ -19,18 +19,29 @@ type ContactFormProps = { defaultProduct?: string };
 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000";
 
+function ContactParamsSync({
+  onSync,
+}: {
+  onSync: (type: string | null, subject: string | null) => void;
+}) {
+  const searchParams = useSearchParams();
+  const typeParam = searchParams.get("type");
+  const subjectParam = searchParams.get("subject") ?? searchParams.get("product");
+  useEffect(() => {
+    onSync(typeParam, subjectParam);
+  }, [typeParam, subjectParam, onSync]);
+  return null;
+}
+
 export function ContactForm({ defaultProduct = "" }: ContactFormProps) {
   const router = useRouter();
-  const searchParams = useSearchParams();
   const content = publicPageCopy.contact;
   const contact = getContactDetails();
 
   const [status, setStatus] = useState<"idle" | "sending" | "error">("idle");
   const [errorMessage, setErrorMessage] = useState("");
-  const [enquiryType, setEnquiryType] = useState(searchParams.get("type") ?? "General Enquiry");
-  const [subject, setSubject] = useState(
-    searchParams.get("subject") ?? searchParams.get("product") ?? defaultProduct
-  );
+  const [enquiryType, setEnquiryType] = useState("General Enquiry");
+  const [subject, setSubject] = useState(defaultProduct);
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -71,6 +82,14 @@ export function ContactForm({ defaultProduct = "" }: ContactFormProps) {
 
   return (
     <main id="main-content" className={styles.page}>
+      <Suspense fallback={null}>
+        <ContactParamsSync
+          onSync={(nextType, nextSubject) => {
+            if (nextType) setEnquiryType(nextType);
+            if (nextSubject) setSubject(nextSubject);
+          }}
+        />
+      </Suspense>
       {/* 1. Full-Bleed Visual Banner */}
       <section className={styles.banner} aria-labelledby="contact-heading">
         <div className={styles.bannerMedia} aria-hidden="true">
