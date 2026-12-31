@@ -63,12 +63,16 @@ export function VisionMissionToggle({ paragraphs }: { paragraphs: readonly strin
           </div>
 
           <div className={styles.vmStage} role="tabpanel" hidden={tab !== "vision"}>
-            <span className={styles.vmStageLabel}>Long-Term Direction</span>
+            <span className={styles.vmStageLabel}>Our Vision</span>
             <p className={styles.vmQuote}>{companyVisionMission.vision}</p>
           </div>
           <div className={styles.vmStage} role="tabpanel" hidden={tab !== "mission"}>
-            <span className={styles.vmStageLabel}>Daily Purpose</span>
-            <p className={styles.vmQuote}>{companyVisionMission.mission}</p>
+            <span className={styles.vmStageLabel}>Our Mission</span>
+            <ul style={{ margin: 0, paddingLeft: "1.15rem", display: "grid", gap: "0.45rem", fontSize: "0.95rem", lineHeight: 1.6 }}>
+              {companyVisionMission.missionPoints.map((point) => (
+                <li key={point}>{point}</li>
+              ))}
+            </ul>
           </div>
         </div>
       </div>

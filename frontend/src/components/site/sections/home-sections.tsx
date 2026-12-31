@@ -36,8 +36,10 @@ export function CategoriesSection() {
                             Healthcare for Every Animal
                         </h2>
                         <p className={styles.splitDesc}>
-                            Explore the proposed product categories for livestock,
-                            poultry, small ruminants, and companion animals.
+                            Medicines, vaccines, feed supplements, nutritional
+                            concentrates, additives and healthcare materials for
+                            cattle, buffaloes, sheep, goats, poultry and
+                            companion animals.
                         </p>
                     </div>
                     <Link className={styles.btnOutline} href="/products">

@@ -59,9 +59,9 @@ export function SiteHeader() {
               <Sparkles aria-hidden="true" size={11} />
               <span>Veterinary Healthcare</span>
             </span>
-            <span className={styles.topTag}>Quality Care</span>
-            <span className={styles.topTag}>Healthy Animals</span>
-            <span className={styles.topTag}>Better Tomorrow</span>
+            <span className={styles.topTag}>Animal Nutrition</span>
+            <span className={styles.topTag}>Livestock Care</span>
+            <span className={styles.topTag}>Pet Wellness</span>
           </div>
           <div className={styles.topLinks}>
             <Link href="/partnerships">Distributors</Link>

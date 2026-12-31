@@ -38,7 +38,7 @@ export default function MarketsPage() {
               Industries &amp; Market Presence
             </h1>
             <p>
-              VetHealth Pharma is structured to support key veterinary healthcare segments — from livestock and poultry operations to veterinary clinics and institutional partners.
+              Vet Health Pharma Pvt. Ltd. serves individual farmers, dairy farms, poultry and goat/sheep units, pet owners, veterinary doctors, pharmacies, retailers, distributors, and institutional buyers through an integrated retail and wholesale platform.
             </p>
             <div className={styles.ctaRow}>
               <Link href="/partnerships" className={styles.btnLight}>

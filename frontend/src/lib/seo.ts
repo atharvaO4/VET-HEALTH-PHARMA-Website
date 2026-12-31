@@ -19,7 +19,7 @@ export function buildPageMetadata({
   description,
   path,
   image = DEFAULT_OG_IMAGE,
-  imageAlt = `${title} — VETHEALTH PHARMA`,
+  imageAlt = `${title} — Vet Health Pharma Pvt. Ltd.`,
 }: PageMetadataOptions): Metadata {
   const normalizedPath = path.startsWith("/") ? path : `/${path}`;
   return {
@@ -29,12 +29,12 @@ export function buildPageMetadata({
       canonical: normalizedPath,
     },
     openGraph: {
-      title: `${title} | VETHEALTH PHARMA`,
+      title: `${title} | Vet Health Pharma Pvt. Ltd.`,
       description,
       url: normalizedPath,
       type: "website",
       locale: "en_US",
-      siteName: "VETHEALTH PHARMA",
+      siteName: "Vet Health Pharma Pvt. Ltd.",
       images: [
         {
           url: image,
@@ -46,7 +46,7 @@ export function buildPageMetadata({
     },
     twitter: {
       card: "summary_large_image",
-      title: `${title} | VETHEALTH PHARMA`,
+      title: `${title} | Vet Health Pharma Pvt. Ltd.`,
       description,
       images: [image],
     },

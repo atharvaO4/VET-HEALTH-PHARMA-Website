@@ -321,4 +321,18 @@
 - `frontend/src/app/(site)/about/page.tsx`, `products/page.tsx`, `products/[slug]/page.tsx`, `contact/page.tsx`, `thank-you/page.tsx`, `expertise/page.tsx`, `expertise/*/page.tsx`, `markets/page.tsx`, `partnerships/page.tsx`, `privacy-policy/page.tsx`, `terms/page.tsx`, `disclaimer/page.tsx`
 - `docs/PROGRESS.md`
 
-**Next:** Set `NEXT_PUBLIC_SITE_URL` to the production domain in Vercel so canonical URLs, `sitemap.xml`, `robots.txt`, and structured data point to the live domain.
+## 2026-12-31 — Approved Vet Health Pharma Pvt. Ltd. Website Content
+
+**Done:**
+- Replaced placeholder brand positioning, hero, About Us, Vision, Mission (6 points), What We Offer (6 offerings), Business Approach (7 customer groups), Our Commitment, product category descriptions, market segments, footer, and SEO metadata with the approved Vet Health Pharma Pvt. Ltd. website copy.
+- Preserved compliance-safe wording regarding product approvals, applicable licences, storage requirements, and product information support.
+- Kept existing layout, navigation rules, and static HTML/SEO pre-rendering intact.
+
+**Files touched:**
+- `frontend/src/content/site.ts`, `frontend/src/content/corporate.ts`, `frontend/src/content/public-pages.ts`
+- `frontend/src/components/site/sections/hero-section.tsx`, `footer-section.tsx`, `home-sections.tsx`
+- `frontend/src/components/site/site-header.tsx`, `about-interactive.tsx`
+- `frontend/src/app/(site)/about/page.tsx`, `markets/page.tsx`, `frontend/src/app/layout.tsx`, `frontend/src/lib/seo.ts`
+- `docs/PROGRESS.md`
+
+**Next:** Verify build and review remaining compliance items (official phone number, business hours, GST/licence details, shipping/returns policy, and approved product catalogue data).

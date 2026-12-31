@@ -51,74 +51,132 @@ export interface NewsArticle {
 export const animalCategories: AnimalCategory[] = [
   {
     id: "large-animals",
-    name: "Livestock Healthcare",
-    summary: "Solutions for cattle, buffalo, dairy and other large animals as confirmed in the final catalogue.",
-    href: "/products?category=Livestock+Healthcare",
-    tag: "Proposed category",
+    name: "Livestock Care Solutions",
+    summary:
+      "Healthcare and nutritional products for cattle, buffaloes, sheep, goats and other farm animals, supporting dairy farming, breeding, reproductive health and general livestock management.",
+    href: "/products?category=Livestock+Care+Solutions",
+    tag: "Cattle & Buffaloes",
     imageSrc: "/assets/cow.jpg",
-    imageAlt: "Dairy cattle in pasture (illustrative visual)",
+    imageAlt: "Dairy cattle in pasture supporting livestock care and dairy farming (illustrative visual)",
   },
   {
     id: "small-animals",
-    name: "Small Ruminants",
-    summary: "Care and nutritional support solutions for goats, sheep and small livestock.",
-    href: "/products?category=Small+Ruminants",
-    tag: "Proposed category",
+    name: "Animal Nutrition & Feed Supplements",
+    summary:
+      "Nutritional concentrates, mineral mixtures, vitamin supplements, feed additives, probiotics, prebiotics, toxin binders and specialised nutritional products to support animal growth, health and productivity.",
+    href: "/products?category=Animal+Nutrition+%26+Feed+Supplements",
+    tag: "Sheep, Goats & Farm Animals",
     imageSrc: "/assets/sheep.jpg",
-    imageAlt: "Healthy sheep grazing in open field (illustrative visual)",
+    imageAlt: "Healthy sheep grazing in open field representing sheep and goat nutrition (illustrative visual)",
   },
   {
     id: "poultry-healthcare",
-    name: "Poultry Healthcare",
-    summary: "Comprehensive healthcare category supporting commercial broiler, layer and breeder farms.",
-    href: "/products?category=Poultry+Healthcare",
-    tag: "Proposed category",
+    name: "Poultry Health & Nutrition",
+    summary:
+      "Veterinary medicines, feed supplements, nutritional additives, probiotics, toxin binders and specialised poultry-care products for commercial poultry operations.",
+    href: "/products?category=Poultry+Health+%26+Nutrition",
+    tag: "Commercial Poultry",
     imageSrc: "/assets/poultry.jpg",
     imageAlt: "Healthy poultry inside a clean poultry farm (illustrative visual)",
   },
   {
     id: "companion-animal-healthcare",
-    name: "Companion Animals",
-    summary: "Dedicated veterinary healthcare category for pets and companion animals.",
-    href: "/products?category=Companion+Animal+Healthcare",
-    tag: "Proposed category",
+    name: "Pet Healthcare & Wellness",
+    summary:
+      "A selected range of medicines, nutritional supplements, grooming essentials, healthcare materials and wellness products for dogs, cats and other companion animals.",
+    href: "/products?category=Pet+Healthcare+%26+Wellness",
+    tag: "Dogs, Cats & Pets",
     imageSrc: "/assets/pets.jpg",
-    imageAlt: "Healthy companion animals (illustrative visual)",
+    imageAlt: "Healthy companion animals representing pet healthcare and wellness (illustrative visual)",
   },
 ];
+
+export const whatWeOffer = [
+  {
+    title: "Veterinary Medicines & Healthcare",
+    description:
+      "A comprehensive range of veterinary medicines, therapeutic products, vaccines and healthcare preparations for animal health management, subject to applicable product approvals and availability.",
+  },
+  {
+    title: "Animal Nutrition & Feed Supplements",
+    description:
+      "Nutritional concentrates, mineral mixtures, vitamin supplements, feed additives, probiotics, prebiotics, toxin binders and specialised nutritional products to support animal growth, health and productivity.",
+  },
+  {
+    title: "Livestock Care Solutions",
+    description:
+      "Healthcare and nutritional products for cattle, buffaloes, sheep, goats and other farm animals, supporting dairy farming, breeding, reproductive health and general livestock management.",
+  },
+  {
+    title: "Poultry Health & Nutrition",
+    description:
+      "Veterinary medicines, feed supplements, nutritional additives, probiotics, toxin binders and specialised poultry-care products for commercial poultry operations.",
+  },
+  {
+    title: "Pet Healthcare & Wellness",
+    description:
+      "A selected range of medicines, nutritional supplements, grooming essentials, healthcare materials and wellness products for dogs, cats and other companion animals.",
+  },
+  {
+    title: "Veterinary & Animal Husbandry Materials",
+    description:
+      "Essential veterinary instruments, healthcare accessories, farm-care materials, animal husbandry supplies and other related products.",
+  },
+] as const;
+
+export const businessAudience = [
+  "Individual farmers and livestock owners",
+  "Dairy farms and commercial livestock enterprises",
+  "Poultry farms and goat/sheep farming units",
+  "Pet owners and pet-care establishments",
+  "Veterinary doctors and animal healthcare professionals",
+  "Veterinary pharmacies, retailers and distributors",
+  "Institutional buyers and bulk purchasers",
+] as const;
 
 export const coreValues: CoreValue[] = [
   {
     title: "Quality",
-    description: "Every product specification, pack detail, and quality procedure must be backed by verified documentation.",
+    description: "Every product specification, pack detail, and quality procedure is backed by verified documentation.",
   },
   {
     title: "Integrity",
-    description: "Transparent communication with veterinarians, distributors, partners, and regulators without overstated claims.",
+    description: "Transparent communication with farmers, veterinarians, distributors, partners, and regulators without overstated claims.",
   },
   {
     title: "Responsibility",
-    description: "Committed to safe handling, clear labeling, and responsible veterinary pharmaceutical practices.",
+    description: "Committed to applicable licences, proper storage requirements, clear labeling, and responsible veterinary practices.",
   },
   {
-    title: "Innovation",
-    description: "Continuous focus on practical improvements in formulation workflows, documentation, and partner experience.",
+    title: "Scientific Nutrition",
+    description: "Promoting balanced animal nutrition through quality feed supplements, concentrates, and additives.",
   },
   {
-    title: "Customer Commitment",
-    description: "Responsive support for product enquiries, distributor onboarding, and commercial requirements.",
+    title: "Accessibility",
+    description: "Establishing a dependable retail and wholesale platform for easy product availability.",
   },
   {
     title: "Animal Well-being",
-    description: "Placing animal health and welfare at the centre of every portfolio and partnership decision.",
+    description: "Understanding that healthy animals contribute to healthy farms, sustainable livelihoods, and a stronger agricultural economy.",
   },
 ];
 
 export const companyVisionMission = {
   vision:
-    "To grow into a trusted, quality-led veterinary healthcare company known for responsible practices and long-term partnerships. (Draft — pending final leadership approval.)",
+    "To become a trusted and preferred veterinary healthcare and animal nutrition partner by making quality products, professional support and innovative animal-care solutions accessible to every farmer, livestock owner and pet parent.",
   mission:
-    "To support veterinarians, distributors, and animal care communities with reliable veterinary solutions, clear approved documentation, and dependable service. (Draft — pending final leadership approval.)",
+    "To provide quality veterinary medicines, healthcare products and nutritional solutions while supporting farmers, promoting scientific animal nutrition, and building a dependable retail and wholesale network.",
+  missionPoints: [
+    "To provide quality veterinary medicines, healthcare products and nutritional solutions.",
+    "To support farmers in improving livestock health, productivity, fertility and overall farm profitability.",
+    "To promote scientific and balanced animal nutrition through quality feed supplements, concentrates and additives.",
+    "To offer comprehensive healthcare and wellness solutions for pets and companion animals.",
+    "To establish a dependable retail and wholesale network for easy product accessibility.",
+    "To build long-term relationships with farmers, veterinarians, manufacturers, distributors and animal-care professionals.",
+  ],
+  commitment:
+    "At Vet Health Pharma Pvt. Ltd., we understand that healthy animals contribute to healthy farms, sustainable livelihoods and a stronger agricultural economy. We are committed to supporting the animal husbandry community through accessible veterinary healthcare, scientific nutrition, responsible product selection and customer-focused services.",
+  closingTagline: "Vet Health Pharma – Your Trusted Partner in Animal Health, Nutrition & Care.",
   milestonesNote:
     "Verified company milestones, founding timeline, and key achievements will be published here once approved.",
   leadershipNote:
@@ -250,54 +308,54 @@ export const expertisePillars: ExpertisePillar[] = [
 
 export const marketSegments: MarketSegment[] = [
   {
-    name: "Veterinary Hospitals & Clinics",
-    summary: "Providing veterinarians with accessible product overviews and enquiry channels for official documentation.",
-    focus: "Clinical practitioners",
-    imageSrc: "/assets/vet.jpg",
-    imageAlt: "Veterinarian caring for an animal (illustrative visual)",
-  },
-  {
-    name: "Livestock & Dairy Sector",
-    summary: "Supporting herd health stakeholders across cattle, buffalo, dairy and ruminant operations.",
-    focus: "Cattle, buffalo & dairy farms",
+    name: "Individual Farmers & Livestock Owners",
+    summary: "Accessible veterinary healthcare, nutritional supplements, and product information support for everyday farm and animal care needs.",
+    focus: "Farmers & livestock owners",
     imageSrc: "/assets/cow.jpg",
     imageAlt: "Dairy cattle in pasture (illustrative visual)",
   },
   {
-    name: "Small Ruminant Farms",
-    summary: "Practical support categories aligned with sheep and goat farm healthcare requirements.",
-    focus: "Sheep & goat farms",
-    imageSrc: "/assets/sheep.jpg",
-    imageAlt: "Sheep grazing outdoors (illustrative visual)",
+    name: "Dairy Farms & Commercial Livestock Enterprises",
+    summary: "Healthcare and nutritional products for cattle, buffaloes, dairy farming, breeding, reproductive health, and general livestock management.",
+    focus: "Cattle, buffaloes & dairy",
+    imageSrc: "/assets/vet.jpg",
+    imageAlt: "Veterinarian caring for an animal (illustrative visual)",
   },
   {
-    name: "Poultry Sector",
-    summary: "Designed to align with commercial broiler, layer and breeder health management needs.",
-    focus: "Layer, broiler & breeder farms",
+    name: "Poultry Farms & Goat/Sheep Units",
+    summary: "Veterinary medicines, feed supplements, nutritional additives, probiotics, toxin binders, and specialised care products for commercial poultry, sheep, and goat units.",
+    focus: "Poultry, sheep & goats",
     imageSrc: "/assets/poultry.jpg",
     imageAlt: "Poultry flock inside modern barn (illustrative visual)",
   },
   {
-    name: "Companion Animal Healthcare",
-    summary: "Addressing evolving companion animal care needs through responsibly presented solutions.",
-    focus: "Pets & companion animals",
+    name: "Pet Owners & Pet-Care Establishments",
+    summary: "A selected range of medicines, nutritional supplements, grooming essentials, healthcare materials, and wellness products for dogs, cats, and other companion animals.",
+    focus: "Dogs, cats & companion animals",
     imageSrc: "/assets/pets.jpg",
     imageAlt: "Healthy companion animals (illustrative visual)",
   },
   {
-    name: "Pharmaceutical & Institutional Partners",
-    summary: "Open to structured commercial discussions, institutional supply enquiries, and compliant collaborations.",
-    focus: "B2B & institutional trade",
+    name: "Veterinary Doctors & Animal-Care Professionals",
+    summary: "Providing veterinarians and animal healthcare professionals with accessible product overviews, veterinary instruments, and product information support.",
+    focus: "Clinical professionals",
+    imageSrc: "/assets/sheep.jpg",
+    imageAlt: "Sheep grazing outdoors (illustrative visual)",
+  },
+  {
+    name: "Retailers, Distributors & Institutional Buyers",
+    summary: "Integrated retail, wholesale, distribution, and bulk supply supporting veterinary pharmacies, retailers, distributors, and institutional buyers.",
+    focus: "Wholesale, retail & bulk supply",
     imageSrc: "/assets/partnership.jpg",
     imageAlt: "Business partnership discussion (illustrative visual)",
   },
 ];
 
 export const partnershipBenefits = [
-  "Clear product portfolio structure and official documentation as approved.",
-  "Dedicated business and distributor enquiry handling.",
-  "Transparent communication on availability, supply coordination, and commercial terms.",
-  "Collaborative approach to regional market growth and veterinary stakeholder support.",
+  "Integrated retail, wholesale, distribution, product development, and future manufacturing model.",
+  "Comprehensive access to veterinary medicines, vaccines (subject to applicable licences), nutrition, and husbandry materials.",
+  "Dedicated business, distributor, and institutional bulk enquiry handling.",
+  "Long-term relationships with farmers, veterinarians, manufacturers, distributors, and animal-care professionals.",
 ];
 
 export const newsArticles: NewsArticle[] = [

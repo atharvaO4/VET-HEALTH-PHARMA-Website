@@ -20,36 +20,36 @@ const playfair = Playfair_Display({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "VETHEALTH PHARMA | Animal Health, Thoughtfully Advanced",
-    template: "%s | VETHEALTH PHARMA",
+    default: "Vet Health Pharma Pvt. Ltd. | Your Partner in Animal Health & Nutrition",
+    template: "%s | Vet Health Pharma Pvt. Ltd.",
   },
   description:
-    "VETHEALTH PHARMA is a veterinary pharmaceutical company focused on supporting animal healthcare through quality-focused, responsible practices and meaningful partnerships.",
+    "Vet Health Pharma Pvt. Ltd. – An integrated platform for veterinary healthcare, animal nutrition and livestock-care solutions, serving farmers, veterinarians, pet parents and the animal husbandry industry through accessible retail and wholesale services.",
   alternates: {
     canonical: "/",
   },
   openGraph: {
-    title: "VETHEALTH PHARMA | Animal Health, Thoughtfully Advanced",
+    title: "Vet Health Pharma Pvt. Ltd. | Your Partner in Animal Health & Nutrition",
     description:
-      "Committed to supporting animal healthcare through quality-focused veterinary solutions, responsible practices and meaningful partnerships.",
+      "Complete veterinary healthcare and nutritional solutions for livestock, poultry and companion animals.",
     url: "/",
     type: "website",
     locale: "en_US",
-    siteName: "VETHEALTH PHARMA",
+    siteName: "Vet Health Pharma Pvt. Ltd.",
     images: [
       {
         url: "/assets/cow.jpg",
         width: 1200,
         height: 630,
-        alt: "VETHEALTH PHARMA — Veterinary Healthcare Solutions",
+        alt: "Vet Health Pharma Pvt. Ltd. — Your Partner in Animal Health & Nutrition",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "VETHEALTH PHARMA",
+    title: "Vet Health Pharma Pvt. Ltd.",
     description:
-      "Advancing animal health through quality-focused veterinary solutions and meaningful partnerships.",
+      "Healthy Animals. Better Nutrition. Prosperous Farming.",
     images: ["/assets/cow.jpg"],
   },
 };

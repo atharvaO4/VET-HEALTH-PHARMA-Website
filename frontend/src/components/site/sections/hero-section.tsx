@@ -14,22 +14,22 @@ import styles from "./hero-section.module.css";
 const VIDEO_SLIDES = [
   {
     id: "livestock",
-    eyebrow: "VetHealth Pharma · Livestock & Dairy",
-    title: "Advancing Animal Health Through Quality & Innovation.",
+    eyebrow: "Your Partner in Animal Health & Nutrition",
+    title: "Healthy Animals. Better Nutrition. Prosperous Farming.",
     description:
-      "Committed to supporting animal healthcare through quality-focused veterinary solutions, responsible practices, and meaningful partnerships.",
+      "Complete veterinary healthcare and nutritional solutions for livestock, poultry and companion animals.",
     videoSrc:
       "https://cdn.coverr.co/videos/coverr-cows-grazing-in-a-green-field-4455/1080p.mp4",
     posterSrc: "/assets/cow.jpg",
     primaryCta: { label: "Explore Our Products", href: "/products" },
-    secondaryCta: { label: "Discover VetHealth", href: "/about" },
+    secondaryCta: { label: "About Vet Health Pharma", href: "/about" },
   },
   {
     id: "science",
-    eyebrow: "Quality Assurance & R&D",
-    title: "Science-Led Formulations, Built on Trust.",
+    eyebrow: "Veterinary Healthcare | Animal Nutrition",
+    title: "Advancing Animal Health. Strengthening Nutrition.",
     description:
-      "Every product specification, quality checkpoint, and technical document is structured around verified standards and animal well-being.",
+      "Medicines, vaccines, feed supplements, nutritional concentrates, additives and healthcare materials, subject to applicable approvals and availability.",
     videoSrc:
       "https://cdn.coverr.co/videos/coverr-scientist-working-with-microscope-in-lab-5377/1080p.mp4",
     posterSrc: "/assets/lab.jpg",
@@ -38,10 +38,10 @@ const VIDEO_SLIDES = [
   },
   {
     id: "poultry",
-    eyebrow: "Poultry & Farm Care",
-    title: "Reliable Healthcare for Every Flock & Herd.",
+    eyebrow: "Livestock Care | Poultry Health & Nutrition",
+    title: "Caring for Animals. Supporting Farmers.",
     description:
-      "Structured portfolio categories supporting commercial poultry, cattle, small ruminants, and companion animals.",
+      "Healthcare and nutritional solutions for cattle, buffaloes, sheep, goats, commercial poultry, dogs, cats and other companion animals.",
     videoSrc:
       "https://cdn.coverr.co/videos/coverr-chickens-on-a-farm-3937/1080p.mp4",
     posterSrc: "/assets/poultry.jpg",
@@ -50,10 +50,10 @@ const VIDEO_SLIDES = [
   },
   {
     id: "partners",
-    eyebrow: "Global & Regional Partnerships",
-    title: "Growing Together With Veterinary Partners.",
+    eyebrow: "Retail & Wholesale Network",
+    title: "Complete Animal Healthcare, All Under One Roof.",
     description:
-      "Distributors, veterinarians, and institutional buyers — building transparent, long-term healthcare relationships.",
+      "An integrated platform serving farmers, veterinarians, pet parents, pharmacies, retailers, distributors and institutional buyers.",
     videoSrc:
       "https://cdn.coverr.co/videos/coverr-sheep-grazing-in-the-countryside-4459/1080p.mp4",
     posterSrc: "/assets/sheep.jpg",
@@ -65,26 +65,26 @@ const VIDEO_SLIDES = [
 const HERO_DOCK = [
   {
     icon: Stethoscope,
-    label: "Livestock & Dairy",
-    sub: "Cattle, buffalo & ruminants",
-    href: "/products?category=Livestock+Healthcare",
+    label: "Livestock Care",
+    sub: "Cattle, buffaloes, sheep & goats",
+    href: "/products?category=Livestock+Care+Solutions",
   },
   {
     icon: ShieldCheck,
-    label: "Quality Assurance",
-    sub: "Verified documentation",
-    href: "/expertise/quality-assurance",
+    label: "Animal Nutrition",
+    sub: "Supplements & concentrates",
+    href: "/products?category=Animal+Nutrition+%26+Feed+Supplements",
   },
   {
     icon: Factory,
-    label: "Operations & R&D",
-    sub: "Responsible processes",
-    href: "/expertise",
+    label: "Poultry & Pet Care",
+    sub: "Poultry & companion wellness",
+    href: "/products?category=Poultry+Health+%26+Nutrition",
   },
   {
     icon: Users,
-    label: "Global Partnerships",
-    sub: "Distributors & clinics",
+    label: "Retail & Wholesale",
+    sub: "Distribution & bulk supply",
     href: "/partnerships",
   },
 ];

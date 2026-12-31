@@ -21,9 +21,9 @@ export function FooterSection() {
         {/* Top editorial CTA band */}
         <div className={styles.ctaBand}>
           <div>
-            <span className={styles.ctaEyebrow}>Partner With VetHealth Pharma</span>
+            <span className={styles.ctaEyebrow}>Your Partner in Animal Health &amp; Nutrition</span>
             <h2 className="font-serif">
-              Advancing animal health through trusted partnerships.
+              Healthy Animals. Better Nutrition. Prosperous Farming.
             </h2>
           </div>
           <div className={styles.ctaActions}>
@@ -50,11 +50,11 @@ export function FooterSection() {
               />
             </Link>
             <p className={styles.tagline}>
-              Quality Care. Healthy Animals. Better Tomorrow. Supporting veterinarians, distributors, and animal caregivers with verified product documentation.
+              Vet Health Pharma Pvt. Ltd. – An integrated platform for veterinary healthcare, animal nutrition and livestock-care solutions, serving farmers, veterinarians, pet parents and the animal husbandry industry through accessible retail and wholesale services.
             </p>
             <div className={styles.pillars}>
-              <span><ShieldCheck aria-hidden="true" size={13} /> Quality-Focused</span>
-              <span>Responsible Practices</span>
+              <span><ShieldCheck aria-hidden="true" size={13} /> Retail &amp; Wholesale</span>
+              <span>Animal Nutrition</span>
             </div>
             <div className={styles.social}>
               <a

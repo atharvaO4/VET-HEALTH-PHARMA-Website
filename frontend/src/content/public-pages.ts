@@ -14,18 +14,19 @@ export const publicProducts = brandContent.products.products.map((product) => ({
 
 export const publicPageCopy = {
   about: {
-    eyebrow: "About VetHealth Pharma",
-    title: "Dedicated to responsible veterinary healthcare.",
-    lead: "We are shaping a corporate veterinary pharmaceutical brand grounded in quality, transparency, and practical support for animal healthcare stakeholders.",
+    eyebrow: "About Vet Health Pharma Pvt. Ltd.",
+    title: "Advancing Animal Health. Strengthening Nutrition. Empowering Farmers.",
+    lead: "Vet Health Pharma Pvt. Ltd. is an emerging and progressive veterinary healthcare and animal nutrition company committed to improving the health, well-being, productivity and quality of life of livestock and companion animals.",
     paragraphs: [
-      "The approved company profile and background story are being prepared. This page introduces VetHealth Pharma’s structure, values, and commitments without publishing unverified history or claims.",
-      "Official founding details, facility information, leadership profiles, and confirmed milestones will be added as approved documentation becomes available.",
+      "We aim to bridge the gap between quality veterinary healthcare products and the people who need them most – farmers, livestock owners, veterinarians, pet parents and animal-care professionals.",
+      "With a comprehensive approach to animal healthcare, we bring together veterinary medicines, vaccines, nutritional supplements, feed concentrates, feed additives, healthcare materials, pet care products and essential animal husbandry solutions under one accessible platform.",
+      "Our business model integrates retail, wholesale, distribution, product development and future manufacturing opportunities, enabling us to serve individual customers as well as institutional and bulk requirements.",
     ],
   },
   contact: {
     eyebrow: "Contact Us",
-    title: "Start a conversation.",
+    title: "Your Partner in Animal Health & Nutrition.",
     description:
-      "Reach out for general questions, product documentation requests, or distributor enquiries. Note: this preview form validates inputs locally and does not yet transmit or store submissions.",
+      "Reach out for enquiries, orders, product information support, retail or wholesale partnerships, and institutional bulk requirements.",
   },
 } as const;
